@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
 import localFont from "next/font/local";
+
+import type { Metadata } from "next";
+import type React from "react";
+
 import "./globals.css";
 
 const pretendard = localFont({
