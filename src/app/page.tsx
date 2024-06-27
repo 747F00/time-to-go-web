@@ -5,7 +5,7 @@ import { Button, Heading } from "@/components";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col justify-between p-4">
+    <main className="flex grow flex-col justify-between">
       <div className="flex flex-col gap-8">
         <Cog6ToothIcon className="size-8 self-end text-zinc-500" />
         <Heading className="font-bold leading-relaxed text-zinc-900">

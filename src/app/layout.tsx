@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import localFont from "next/font/local";
 
 import type { Metadata } from "next";
@@ -22,7 +23,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={pretendard.className}>{children}</body>
+      <body
+        className={clsx(
+          pretendard.className,
+          "flex min-h-screen flex-col px-4 py-8"
+        )}
+      >
+        {children}
+      </body>
     </html>
   );
 }
