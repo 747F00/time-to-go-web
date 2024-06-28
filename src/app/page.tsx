@@ -16,7 +16,7 @@ export default function Home() {
         <Logo className="text-purple-500" />
       </div>
       <div className="fixed inset-x-0 bottom-8 px-6">
-        <Button className="w-full" href="/calculate" color="purple">
+        <Button className="w-full" href="/calculator" color="purple">
           좋아요
         </Button>
       </div>
