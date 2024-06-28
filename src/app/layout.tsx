@@ -26,7 +26,7 @@ export default function RootLayout({
       <body
         className={clsx(
           pretendard.className,
-          "flex min-h-screen flex-col px-4 py-8"
+          "relative min-h-screen px-6 py-10"
         )}
       >
         {children}
