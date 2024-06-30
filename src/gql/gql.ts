@@ -15,7 +15,7 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
 const documents = {
     "\n    query DepartureTime(\n      $departure: PlaceInput\n      $arrival: PlaceInput\n      $arrivalTime: String\n      $trans: String\n    ) {\n      departureTime(\n        departure: $departure\n        arrival: $arrival\n        arrivalTime: $arrivalTime\n        trans: $trans\n      )\n    }\n  ": types.DepartureTimeDocument,
     "\n    query Place($id: String) {\n      place(id: $id) {\n        id\n        name\n        address\n      }\n    }\n  ": types.PlaceDocument,
-    "\n    query Places($long: String, $lat: String, $placeName: String) {\n      places(long: $long, lat: $lat, placeName: $placeName) {\n        id\n        name\n        address\n      }\n    }\n  ": types.PlacesDocument,
+    "\n    query Places($latitude: String, $longitude: String, $placename: String) {\n      places(long: $longitude, lat: $latitude, placeName: $placename) {\n        id\n        name\n        address\n      }\n    }\n  ": types.PlacesDocument,
 };
 
 /**
@@ -43,7 +43,7 @@ export function graphql(source: "\n    query Place($id: String) {\n      place(i
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    query Places($long: String, $lat: String, $placeName: String) {\n      places(long: $long, lat: $lat, placeName: $placeName) {\n        id\n        name\n        address\n      }\n    }\n  "): (typeof documents)["\n    query Places($long: String, $lat: String, $placeName: String) {\n      places(long: $long, lat: $lat, placeName: $placeName) {\n        id\n        name\n        address\n      }\n    }\n  "];
+export function graphql(source: "\n    query Places($latitude: String, $longitude: String, $placename: String) {\n      places(long: $longitude, lat: $latitude, placeName: $placename) {\n        id\n        name\n        address\n      }\n    }\n  "): (typeof documents)["\n    query Places($latitude: String, $longitude: String, $placename: String) {\n      places(long: $longitude, lat: $latitude, placeName: $placename) {\n        id\n        name\n        address\n      }\n    }\n  "];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

@@ -6,13 +6,13 @@ import { client } from "@/utilities";
 type TriggerArgs = {
   latitude: string;
   longitude: string;
-  placeName: string;
+  placename: string;
 };
 
 export function usePlacesMutation() {
   const query = graphql(`
-    query Places($long: String, $lat: String, $placeName: String) {
-      places(long: $long, lat: $lat, placeName: $placeName) {
+    query Places($latitude: String, $longitude: String, $placename: String) {
+      places(long: $longitude, lat: $latitude, placeName: $placename) {
         id
         name
         address
@@ -22,11 +22,11 @@ export function usePlacesMutation() {
   return useSWRMutation(
     ["places"] as const,
     async (_, { arg }: { arg: TriggerArgs }) => {
-      const { latitude, longitude, placeName } = arg;
+      const { latitude, longitude, placename } = arg;
       const queryResult = await client.request(query, {
-        long: latitude,
-        lat: longitude,
-        placeName,
+        latitude,
+        longitude,
+        placename,
       });
       return queryResult.places;
     }

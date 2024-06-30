@@ -2,9 +2,14 @@
   "extends": [
     "next/core-web-vitals",
     "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
     "plugin:tailwindcss/recommended",
     "plugin:import/recommended",
     "plugin:import/typescript"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "plugins": [
+    "@typescript-eslint"
   ],
   "settings": {
     "import/resolver": {
