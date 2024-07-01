@@ -12,6 +12,7 @@ import {
   ComboboxLabel,
   ComboboxOption,
   ComboboxOptions,
+  ErrorMessage,
   Field,
   Fieldset,
   Heading,
@@ -25,7 +26,33 @@ import { Place } from "@/gql/graphql";
 import { useDepartureTimeMutation, usePlacesMutation } from "@/hooks";
 import { useDebouncedSearch } from "@/hooks/use-debounced-search";
 
+enum Stage {
+  ARRIVAL_TIME,
+  ARRIVAL,
+  DEPARTURE,
+  TRANSPORTATION,
+}
+
+type Errors = Map<Stage, string>;
+
+const names: Record<Stage, string> = {
+  [Stage.ARRIVAL_TIME]: "arrival_time",
+  [Stage.ARRIVAL]: "arrival",
+  [Stage.DEPARTURE]: "departure",
+  [Stage.TRANSPORTATION]: "transportation",
+};
+
+const titles: Record<Stage, string> = {
+  [Stage.ARRIVAL_TIME]: "몇시까지 가야하나요?",
+  [Stage.ARRIVAL]: "어디로 가야하나요?",
+  [Stage.DEPARTURE]: "어디에서 출발하나요?",
+  [Stage.TRANSPORTATION]: "어떻게 가나요?",
+};
+
 export default function Calculate() {
+  const [stage, setStage] = useState<Stage>(Stage.ARRIVAL_TIME);
+  const [errors, setErrors] = useState<Errors>(new Map());
+
   const [transportation, setTransportation] = useState<string>();
   const [departure, setDeparture] = useState<Place | null>(null);
   const [arrival, setArrival] = useState<Place | null>(null);
@@ -51,13 +78,14 @@ export default function Calculate() {
     <div>Loading...</div>
   ) : (
     <main className="flex flex-col gap-8">
-      <Heading>몇시까지 가야하나요?</Heading>
+      <Heading>{titles[stage]}</Heading>
       <Fieldset className="flex flex-col gap-6">
-        <Field>
+        <Field hidden={stage < Stage.TRANSPORTATION}>
           <Label>교통수단</Label>
           <Listbox
-            name="transportation"
+            name={names[Stage.TRANSPORTATION]}
             value={transportation}
+            autoFocus={stage === Stage.TRANSPORTATION}
             onChange={(t: string) => setTransportation(t)}
           >
             <ListboxOption value="pubtrans">
@@ -74,10 +102,15 @@ export default function Calculate() {
             </ListboxOption>
           </Listbox>
         </Field>
-        <Field>
+        <Field hidden={stage < Stage.DEPARTURE}>
           <Label>출발지</Label>
-          <Combobox value={departure} onChange={(v) => setDeparture(v)}>
+          <Combobox
+            name={names[Stage.DEPARTURE]}
+            value={departure}
+            onChange={(v) => setDeparture(v)}
+          >
             <ComboboxInput
+              autoFocus={stage === Stage.DEPARTURE}
               displayValue={(item: Place | null) => item?.name ?? ""}
               onChange={(e) => debouncedSearchDepartures(e.target.value)}
             />
@@ -92,10 +125,15 @@ export default function Calculate() {
             </ComboboxOptions>
           </Combobox>
         </Field>
-        <Field>
+        <Field hidden={stage < Stage.ARRIVAL}>
           <Label>도착지</Label>
-          <Combobox value={arrival} onChange={(v) => setArrival(v)}>
+          <Combobox
+            name={names[Stage.ARRIVAL]}
+            value={arrival}
+            onChange={(v) => setArrival(v)}
+          >
             <ComboboxInput
+              autoFocus={stage === Stage.ARRIVAL}
               displayValue={(item: Place | null) => item?.name ?? ""}
               onChange={(e) => debouncedSearchArrivals(e.target.value)}
             />
@@ -110,17 +148,22 @@ export default function Calculate() {
             </ComboboxOptions>
           </Combobox>
         </Field>
-        <Field>
+        <Field hidden={stage < Stage.ARRIVAL_TIME}>
           <Label>도착 시간</Label>
           <Input
+            name={names[Stage.ARRIVAL_TIME]}
             type="datetime-local"
+            autoFocus={stage === Stage.ARRIVAL_TIME}
+            invalid={errors.has(Stage.ARRIVAL_TIME)}
             min={Temporal.Now.plainDateTimeISO().toString({
               smallestUnit: "second",
             })}
-            step={60}
             value={arrivalTime}
             onChange={(e) => setArrivalTime(e.target.value)}
           />
+          {errors.has(Stage.ARRIVAL_TIME) && (
+            <ErrorMessage>{errors.get(Stage.ARRIVAL_TIME)}</ErrorMessage>
+          )}
         </Field>
       </Fieldset>
       <div className="fixed inset-x-0 bottom-8 px-6">
@@ -128,6 +171,34 @@ export default function Calculate() {
           className="w-full"
           color="purple"
           onClick={() => {
+            const errors: Errors = new Map();
+            switch (stage) {
+              case Stage.TRANSPORTATION:
+                if (!transportation) {
+                  errors.set(Stage.TRANSPORTATION, "교통수단을 선택해주세요.");
+                }
+              // falls through
+              case Stage.DEPARTURE:
+                if (!departure) {
+                  errors.set(Stage.DEPARTURE, "출발지를 선택해주세요.");
+                }
+              // falls through
+              case Stage.ARRIVAL:
+                if (!arrival) {
+                  errors.set(Stage.ARRIVAL, "도착지를 선택해주세요.");
+                }
+              // falls through
+              case Stage.ARRIVAL_TIME:
+                if (!arrivalTime) {
+                  errors.set(Stage.ARRIVAL_TIME, "도착 시간을 선택해주세요.");
+                }
+            }
+            setErrors(errors);
+
+            if (errors.size === 0 && stage < Stage.TRANSPORTATION) {
+              setStage(stage + 1);
+            }
+
             if (departure && arrival && arrivalTime && transportation) {
               queryDepartureTime({
                 departure,
@@ -137,7 +208,6 @@ export default function Calculate() {
               });
             }
           }}
-          disabled={!transportation || !departure || !arrival || !arrivalTime}
         >
           확인
         </Button>
