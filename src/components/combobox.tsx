@@ -5,14 +5,18 @@ import { clsx } from "clsx";
 import React, { Fragment } from "react";
 
 export function Combobox<T>({
+  invalid,
   children,
   ...props
 }: {
+  invalid?: boolean;
   children?: React.ReactNode;
 } & Omit<Headless.ComboboxProps<T, false>, "multiple">) {
   return (
     <Headless.Combobox {...props} multiple={false}>
-      {children}
+      <div className="group" data-invalid={invalid}>
+        {children}
+      </div>
     </Headless.Combobox>
   );
 }
@@ -43,6 +47,8 @@ export function ComboboxInput<T>({
         "border border-zinc-950/10 hover:border-zinc-950/20 group-data-[active]:border-zinc-950/20 dark:border-white/10 dark:hover:border-white/20 dark:group-data-[active]:border-white/20",
         // Background color
         "bg-transparent dark:bg-white/5",
+        // Invalid state
+        "group-data-[invalid]:border-red-500 group-data-[invalid]:group-data-[hover]:border-red-500 group-data-[invalid]:dark:border-red-600 group-data-[invalid]:data-[hover]:dark:border-red-600",
         // Disabled state
         "group-data-[disabled]:border-zinc-950/20 group-data-[disabled]:opacity-100 group-data-[disabled]:dark:border-white/15 group-data-[disabled]:dark:bg-white/[2.5%] dark:data-[hover]:group-data-[disabled]:border-white/15"
       )}

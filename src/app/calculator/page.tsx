@@ -87,6 +87,7 @@ export default function Calculate() {
             value={transportation}
             autoFocus={stage === Stage.TRANSPORTATION}
             onChange={(t: string) => setTransportation(t)}
+            invalid={errors.has(Stage.TRANSPORTATION)}
           >
             <ListboxOption value="pubtrans">
               <ListboxLabel>대중교통</ListboxLabel>
@@ -101,6 +102,9 @@ export default function Calculate() {
               <ListboxLabel>자전거</ListboxLabel>
             </ListboxOption>
           </Listbox>
+          {errors.has(Stage.TRANSPORTATION) && (
+            <ErrorMessage>{errors.get(Stage.TRANSPORTATION)}</ErrorMessage>
+          )}
         </Field>
         <Field hidden={stage < Stage.DEPARTURE}>
           <Label>출발지</Label>
@@ -108,6 +112,7 @@ export default function Calculate() {
             name={names[Stage.DEPARTURE]}
             value={departure}
             onChange={(v) => setDeparture(v)}
+            invalid={errors.has(Stage.DEPARTURE)}
           >
             <ComboboxInput
               autoFocus={stage === Stage.DEPARTURE}
@@ -124,6 +129,9 @@ export default function Calculate() {
               ))}
             </ComboboxOptions>
           </Combobox>
+          {errors.has(Stage.DEPARTURE) && (
+            <ErrorMessage>{errors.get(Stage.DEPARTURE)}</ErrorMessage>
+          )}
         </Field>
         <Field hidden={stage < Stage.ARRIVAL}>
           <Label>도착지</Label>
@@ -131,6 +139,7 @@ export default function Calculate() {
             name={names[Stage.ARRIVAL]}
             value={arrival}
             onChange={(v) => setArrival(v)}
+            invalid={errors.has(Stage.ARRIVAL)}
           >
             <ComboboxInput
               autoFocus={stage === Stage.ARRIVAL}
@@ -147,19 +156,22 @@ export default function Calculate() {
               ))}
             </ComboboxOptions>
           </Combobox>
+          {errors.has(Stage.ARRIVAL) && (
+            <ErrorMessage>{errors.get(Stage.ARRIVAL)}</ErrorMessage>
+          )}
         </Field>
         <Field hidden={stage < Stage.ARRIVAL_TIME}>
           <Label>도착 시간</Label>
           <Input
-            name={names[Stage.ARRIVAL_TIME]}
             type="datetime-local"
+            name={names[Stage.ARRIVAL_TIME]}
+            value={arrivalTime}
+            onChange={(e) => setArrivalTime(e.target.value)}
             autoFocus={stage === Stage.ARRIVAL_TIME}
             invalid={errors.has(Stage.ARRIVAL_TIME)}
             min={Temporal.Now.plainDateTimeISO().toString({
               smallestUnit: "second",
             })}
-            value={arrivalTime}
-            onChange={(e) => setArrivalTime(e.target.value)}
           />
           {errors.has(Stage.ARRIVAL_TIME) && (
             <ErrorMessage>{errors.get(Stage.ARRIVAL_TIME)}</ErrorMessage>
@@ -175,22 +187,29 @@ export default function Calculate() {
             switch (stage) {
               case Stage.TRANSPORTATION:
                 if (!transportation) {
-                  errors.set(Stage.TRANSPORTATION, "교통수단을 선택해주세요.");
+                  errors.set(Stage.TRANSPORTATION, "교통수단을 선택해주세요");
                 }
               // falls through
               case Stage.DEPARTURE:
                 if (!departure) {
-                  errors.set(Stage.DEPARTURE, "출발지를 선택해주세요.");
+                  errors.set(Stage.DEPARTURE, "출발지를 선택해주세요");
                 }
               // falls through
               case Stage.ARRIVAL:
                 if (!arrival) {
-                  errors.set(Stage.ARRIVAL, "도착지를 선택해주세요.");
+                  errors.set(Stage.ARRIVAL, "도착지를 선택해주세요");
                 }
               // falls through
               case Stage.ARRIVAL_TIME:
                 if (!arrivalTime) {
-                  errors.set(Stage.ARRIVAL_TIME, "도착 시간을 선택해주세요.");
+                  errors.set(Stage.ARRIVAL_TIME, "도착 시간을 선택해주세요");
+                } else if (
+                  Temporal.PlainDateTime.compare(
+                    Temporal.Now.plainDateTimeISO(),
+                    Temporal.PlainDateTime.from(arrivalTime)
+                  ) > 0
+                ) {
+                  errors.set(Stage.ARRIVAL_TIME, "미래 시간을 선택해주세요");
                 }
             }
             setErrors(errors);
