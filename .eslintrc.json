@@ -19,6 +19,12 @@
   },
   "rules": {
     "tailwindcss/enforces-negative-arbitrary-values": "off",
+    "sort-imports": [
+      "error",
+      {
+        "ignoreDeclarationSort": true
+      }
+    ],
     "import/order": [
       "error",
       {

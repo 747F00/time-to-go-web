@@ -23,8 +23,11 @@ import {
   ListboxOption,
 } from "@/components";
 import { Place } from "@/gql/graphql";
-import { useDepartureTimeMutation, usePlacesMutation } from "@/hooks";
-import { useDebouncedSearch } from "@/hooks/use-debounced-search";
+import {
+  useDebouncedSearch,
+  useDepartureTimeMutation,
+  usePlacesMutation,
+} from "@/hooks";
 
 enum Stage {
   ARRIVAL_TIME,
@@ -183,7 +186,7 @@ export default function Calculate() {
           className="w-full"
           color="purple"
           onClick={() => {
-            const errors: Errors = new Map();
+            const errors = new Map<Stage, string>();
             switch (stage) {
               case Stage.TRANSPORTATION:
                 if (!transportation) {
@@ -213,6 +216,9 @@ export default function Calculate() {
                 }
             }
             setErrors(errors);
+            if (errors.size > 0) {
+              return;
+            }
 
             if (errors.size === 0 && stage < Stage.TRANSPORTATION) {
               setStage(stage + 1);

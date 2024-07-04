@@ -14,7 +14,7 @@ export function Combobox<T>({
 } & Omit<Headless.ComboboxProps<T, false>, "multiple">) {
   return (
     <Headless.Combobox {...props} multiple={false}>
-      <div className="group" data-invalid={invalid}>
+      <div className="group" data-invalid={invalid || undefined}>
         {children}
       </div>
     </Headless.Combobox>
