@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
     <div
       className={clsx(className, "self-center rounded-full bg-purple-100 p-10")}
     >
-      <LogoSVG className="text-purple-500" />
+      <LogoSVG className="text-purple-500" width="100%" height="100%" />
     </div>
   );
 }
