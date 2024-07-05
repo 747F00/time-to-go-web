@@ -3,7 +3,8 @@
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { Temporal } from "@js-temporal/polyfill";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 import {
   Button,
@@ -30,7 +31,7 @@ import {
   Strong,
   Text,
 } from "@/components";
-import { Place } from "@/gql/graphql";
+import { Place, Transportation } from "@/gql/graphql";
 import {
   useDebouncedSearch,
   useDepartureTimeMutation,
@@ -68,7 +69,7 @@ export default function Calculate() {
 
   const [isRetryDialogOpen, setIsRetryDialogOpen] = useState(false);
 
-  const [transportation, setTransportation] = useState<string>();
+  const [transportation, setTransportation] = useState<Transportation>();
   const [departure, setDeparture] = useState<Place | null>(null);
   const [arrival, setArrival] = useState<Place | null>(null);
   const [arrivalTime, setArrivalTime] = useState<string>();
@@ -78,6 +79,7 @@ export default function Calculate() {
     trigger: queryDepartureTime,
     isMutating: isLoadingDepartureTime,
     reset: resetDepartureTime,
+    error: departureTimeError,
   } = useDepartureTimeMutation();
 
   const { data: departureCandidates, trigger: searchDepartures } =
@@ -87,6 +89,13 @@ export default function Calculate() {
 
   const debouncedSearchDepartures = useDebouncedSearch(searchDepartures);
   const debouncedSearchArrivals = useDebouncedSearch(searchArrivals);
+
+  useEffect(() => {
+    if (departureTimeError) {
+      console.dir(departureTimeError);
+      toast.error(departureTimeError.response.errors[0].message);
+    }
+  }, [departureTimeError]);
 
   return departureTime ? (
     <main className="flex flex-col gap-8">
@@ -100,13 +109,13 @@ export default function Calculate() {
       </Text>
       <Text className="animate-fade-in-[3000ms]">
         <Strong>
-          {transportation === "pubtrans"
+          {transportation === Transportation.Pubtrans
             ? "대중교통"
-            : transportation === "car"
+            : transportation === Transportation.Car
             ? "차"
-            : transportation === "walk"
+            : transportation === Transportation.Walk
             ? "두 발"
-            : transportation === "bike"
+            : transportation === Transportation.Bike
             ? "자전거"
             : null}
         </Strong>
@@ -183,19 +192,19 @@ export default function Calculate() {
             name={names[Stage.TRANSPORTATION]}
             value={transportation}
             autoFocus={stage === Stage.TRANSPORTATION}
-            onChange={(t: string) => setTransportation(t)}
+            onChange={(t: Transportation) => setTransportation(t)}
             invalid={errors.has(Stage.TRANSPORTATION)}
           >
-            <ListboxOption value="pubtrans">
+            <ListboxOption value={Transportation.Pubtrans}>
               <ListboxLabel>대중교통</ListboxLabel>
             </ListboxOption>
-            <ListboxOption value="car" disabled>
+            <ListboxOption value={Transportation.Car} disabled>
               <ListboxLabel>자동차</ListboxLabel>
             </ListboxOption>
-            <ListboxOption value="walk" disabled>
+            <ListboxOption value={Transportation.Walk} disabled>
               <ListboxLabel>도보</ListboxLabel>
             </ListboxOption>
-            <ListboxOption value="bike">
+            <ListboxOption value={Transportation.Bike}>
               <ListboxLabel>자전거</ListboxLabel>
             </ListboxOption>
           </Listbox>
