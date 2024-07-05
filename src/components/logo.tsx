@@ -5,7 +5,10 @@ import { Logo as LogoSVG } from "@/assets";
 export function Logo({ className }: { className?: string }) {
   return (
     <div
-      className={clsx(className, "self-center rounded-full bg-purple-100 p-10")}
+      className={clsx(
+        className,
+        "self-center rounded-full bg-purple-500/20 p-10"
+      )}
     >
       <LogoSVG className="text-purple-500" width="100%" height="100%" />
     </div>
