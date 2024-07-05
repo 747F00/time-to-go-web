@@ -1,14 +1,14 @@
 import useSWRMutation from "swr/mutation";
 
 import { graphql } from "@/gql";
-import { Place } from "@/gql/graphql";
+import { Place, Transportation } from "@/gql/graphql";
 import { client } from "@/utilities";
 
 type TriggerArgs = {
   departure: Place;
   arrival: Place;
   arrivalTime: string;
-  transportation: string;
+  transportation: Transportation;
 };
 
 export function useDepartureTimeMutation() {
@@ -17,13 +17,13 @@ export function useDepartureTimeMutation() {
       $departure: PlaceInput
       $arrival: PlaceInput
       $arrivalTime: String
-      $trans: String
+      $transportation: Transportation
     ) {
       departureTime(
         departure: $departure
         arrival: $arrival
         arrivalTime: $arrivalTime
-        trans: $trans
+        transportation: $transportation
       )
     }
   `);
@@ -35,9 +35,10 @@ export function useDepartureTimeMutation() {
         departure,
         arrival,
         arrivalTime,
-        trans: transportation,
+        transportation,
       });
       return queryResult.departureTime;
-    }
+    },
+    { throwOnError: false }
   );
 }
