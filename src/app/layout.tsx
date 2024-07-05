@@ -1,8 +1,15 @@
+import { clsx } from "clsx";
+import localFont from "next/font/local";
+
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type React from "react";
+
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const pretendard = localFont({
+  src: "../assets/fonts/PretendardVariable.woff2",
+  weight: "45 920",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -213,7 +220,14 @@ export default function RootLayout({
           href="/splash_screens/8.3__iPad_Mini_portrait.png"
         />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body
+        className={clsx(
+          pretendard.className,
+          "relative min-h-screen px-6 py-10"
+        )}
+      >
+        {children}
+      </body>
     </html>
   );
 }
