@@ -12,6 +12,9 @@ import {
   ComboboxLabel,
   ComboboxOption,
   ComboboxOptions,
+  Dialog,
+  DialogActions,
+  DialogTitle,
   ErrorMessage,
   Field,
   Fieldset,
@@ -21,6 +24,10 @@ import {
   Listbox,
   ListboxLabel,
   ListboxOption,
+  Loading,
+  Logo,
+  Strong,
+  Text,
 } from "@/components";
 import { Place } from "@/gql/graphql";
 import {
@@ -56,6 +63,8 @@ export default function Calculate() {
   const [stage, setStage] = useState<Stage>(Stage.ARRIVAL_TIME);
   const [errors, setErrors] = useState<Errors>(new Map());
 
+  const [isRetryDialogOpen, setIsRetryDialogOpen] = useState(false);
+
   const [transportation, setTransportation] = useState<string>();
   const [departure, setDeparture] = useState<Place | null>(null);
   const [arrival, setArrival] = useState<Place | null>(null);
@@ -65,6 +74,7 @@ export default function Calculate() {
     data: departureTime,
     trigger: queryDepartureTime,
     isMutating: isLoadingDepartureTime,
+    reset: resetDepartureTime,
   } = useDepartureTimeMutation();
 
   const { data: departureCandidates, trigger: searchDepartures } =
@@ -76,9 +86,84 @@ export default function Calculate() {
   const debouncedSearchArrivals = useDebouncedSearch(searchArrivals);
 
   return departureTime ? (
-    <div>{departureTime}</div>
+    <main className="flex flex-col gap-8">
+      <Heading className="animate-fade-in">라쿤이가 다 계산했어요!</Heading>
+      <Logo className="fixed inset-y-1/2 m-20 animate-fade-out" />
+      <Text className="animate-fade-in-[1000ms]">
+        <Strong>{departure?.name}</Strong>에서 출발해
+      </Text>
+      <Text className="animate-fade-in-[2000ms]">
+        <Strong>{arrival?.name}</Strong>에
+      </Text>
+      <Text className="animate-fade-in-[3000ms]">
+        <Strong>
+          {transportation === "pubtrans"
+            ? "대중교통"
+            : transportation === "car"
+            ? "차"
+            : transportation === "walk"
+            ? "두 발"
+            : transportation === "bike"
+            ? "자전거"
+            : null}
+        </Strong>
+        을 타고
+      </Text>
+      <Text className="animate-fade-in-[4000ms]">
+        <Strong>
+          {Temporal.PlainDateTime.from(arrivalTime!).toLocaleString()}
+        </Strong>
+        까지 도착하기 위해서는
+      </Text>
+      <Text className="animate-fade-in-[5000ms]">
+        <Strong>
+          {Temporal.PlainDateTime.from(departureTime).toLocaleString()}
+        </Strong>
+        에 출발해야 해요!
+      </Text>
+      <Logo className="m-10 animate-fade-in-[6000ms]" />
+      <div className="fixed inset-x-0 bottom-8 px-6 animate-fade-in-[6000ms]">
+        <Button
+          className="w-full"
+          href="/calculator"
+          color="purple"
+          onClick={() => setIsRetryDialogOpen(true)}
+        >
+          알겠어요
+        </Button>
+      </div>
+      <Dialog
+        open={isRetryDialogOpen}
+        onClose={() => setIsRetryDialogOpen(false)}
+      >
+        <DialogTitle>다시 계산해볼까요?</DialogTitle>
+        <DialogActions>
+          <Button plain onClick={() => setIsRetryDialogOpen(false)}>
+            아니요
+          </Button>
+          <Button
+            color="purple"
+            onClick={() => {
+              resetDepartureTime();
+              setStage(Stage.ARRIVAL_TIME);
+              setIsRetryDialogOpen(false);
+
+              setTransportation(undefined);
+              setDeparture(null);
+              setArrival(null);
+              setArrivalTime(undefined);
+            }}
+          >
+            네
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </main>
   ) : isLoadingDepartureTime ? (
-    <div>Loading...</div>
+    <main className="flex flex-col gap-8">
+      <Heading>라쿤이가 계산중이에요...</Heading>
+      <Loading className="fixed inset-y-1/2 m-20" />
+    </main>
   ) : (
     <main className="flex flex-col gap-8">
       <Heading>{titles[stage]}</Heading>

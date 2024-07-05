@@ -1,7 +1,6 @@
 import { Cog6ToothIcon } from "@heroicons/react/24/solid";
 
-import Logo from "@/assets/logo.svg";
-import { Button, Heading } from "@/components";
+import { Button, Heading, Logo } from "@/components";
 
 export default function Home() {
   return (
@@ -12,9 +11,7 @@ export default function Home() {
         <br />
         같이 한번 계산해 볼까요?
       </Heading>
-      <div className="fixed inset-y-1/2 m-20 self-center rounded-full bg-purple-100 p-10 ">
-        <Logo className="text-purple-500" />
-      </div>
+      <Logo className="fixed inset-y-1/2 m-20" />
       <div className="fixed inset-x-0 bottom-8 px-6">
         <Button className="w-full" href="/calculator" color="purple">
           좋아요
