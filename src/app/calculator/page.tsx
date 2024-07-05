@@ -2,6 +2,7 @@
 
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { Temporal } from "@js-temporal/polyfill";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -60,6 +61,8 @@ const titles: Record<Stage, string> = {
 };
 
 export default function Calculate() {
+  const router = useRouter();
+
   const [stage, setStage] = useState<Stage>(Stage.ARRIVAL_TIME);
   const [errors, setErrors] = useState<Errors>(new Map());
 
@@ -138,7 +141,13 @@ export default function Calculate() {
       >
         <DialogTitle>다시 계산해볼까요?</DialogTitle>
         <DialogActions>
-          <Button plain onClick={() => setIsRetryDialogOpen(false)}>
+          <Button
+            plain
+            onClick={() => {
+              setIsRetryDialogOpen(false);
+              router.replace("/");
+            }}
+          >
             아니요
           </Button>
           <Button
