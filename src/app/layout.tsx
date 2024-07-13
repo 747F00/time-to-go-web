@@ -225,7 +225,7 @@ export default function RootLayout({
       <body
         className={clsx(
           pretendard.className,
-          "relative min-h-screen bg-white px-6 py-10 dark:bg-slate-900"
+          "h-dvh bg-white px-6 py-20 dark:bg-slate-900"
         )}
       >
         {children}
