@@ -14,6 +14,7 @@ export function Logo({ className }: { className?: string }) {
         className="size-24 text-purple-500 md:size-48 lg:size-72 "
         width="100%"
         height="100%"
+        role="img"
       />
     </div>
   );
