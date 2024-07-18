@@ -30,7 +30,7 @@ import {
   Logo,
   Strong,
   Text,
-} from "@/components";
+} from "@/components/base";
 import { Place, Transportation } from "@/gql/graphql";
 import {
   useDebouncedSearch,

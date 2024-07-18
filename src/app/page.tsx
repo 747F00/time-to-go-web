@@ -1,6 +1,6 @@
 import { Cog6ToothIcon } from "@heroicons/react/24/solid";
 
-import { Button, Heading, Logo } from "@/components";
+import { Button, Heading, Logo } from "@/components/base";
 
 export default function Home() {
   return (
