@@ -7,10 +7,15 @@ export function Logo({ className }: React.HTMLAttributes<HTMLDivElement>) {
     <div
       className={clsx(
         className,
-        "self-center rounded-full bg-purple-500/20 p-10"
+        "size-fit self-center rounded-full bg-purple-500/20 p-10"
       )}
     >
-      <LogoSVG className="text-purple-500" width="100%" height="100%" />
+      <LogoSVG
+        className="size-24 text-purple-500 md:size-48 lg:size-72 "
+        width="100%"
+        height="100%"
+        role="img"
+      />
     </div>
   );
 }
