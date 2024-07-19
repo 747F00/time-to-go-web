@@ -18,15 +18,19 @@ export function useCalculator() {
   const setDepartureTime = useCalculatorStore(
     (state) => state.setDepartureTime
   );
+  const setRoutes = useCalculatorStore((state) => state.setRoutes);
 
   const calculate = useCallback(
     async (args: Parameters<typeof getDepartureTime>[0]) => {
-      const departureTime = await getDepartureTime(args);
-      if (isNotNil(departureTime)) {
-        setDepartureTime(Temporal.PlainDateTime.from(departureTime));
+      const result = await getDepartureTime(args);
+      if (isNotNil(result?.departureTime)) {
+        setDepartureTime(Temporal.PlainDateTime.from(result.departureTime));
+      }
+      if (isNotNil(result?.routes)) {
+        setRoutes(result.routes.filter(isNotNil));
       }
     },
-    [getDepartureTime, setDepartureTime]
+    [getDepartureTime, setDepartureTime, setRoutes]
   );
 
   useEffect(() => {

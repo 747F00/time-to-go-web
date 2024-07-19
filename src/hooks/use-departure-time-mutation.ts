@@ -24,7 +24,21 @@ export function useDepartureTimeMutation() {
         arrival: $arrival
         arrivalTime: $arrivalTime
         transportation: $transportation
-      )
+      ) {
+        departureTime
+        duration
+        routes {
+          type
+          duration
+          vehicles {
+            name
+            color
+            darkColor
+            departure
+            arrival
+          }
+        }
+      }
     }
   `);
   return useSWRMutation(

@@ -11,6 +11,8 @@ export function usePlaceQuery({ id }: { id: Place["id"] }) {
         id
         name
         address
+        longitude
+        latitude
       }
     }
   `);

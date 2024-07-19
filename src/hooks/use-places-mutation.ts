@@ -16,6 +16,8 @@ export function usePlacesMutation() {
         id
         name
         address
+        longitude
+        latitude
       }
     }
   `);
@@ -24,8 +26,8 @@ export function usePlacesMutation() {
     async (_, { arg }: { arg: TriggerArgs }) => {
       const { latitude, longitude, placename } = arg;
       const queryResult = await client.request(query, {
-        latitude,
         longitude,
+        latitude,
         placename,
       });
       return queryResult.places;

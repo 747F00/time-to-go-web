@@ -1,7 +1,7 @@
 import { Temporal } from "@js-temporal/polyfill";
 import { create } from "zustand";
 
-import { Place, Transportation } from "@/gql/graphql";
+import { Place, Route, Transportation } from "@/gql/graphql";
 
 export enum Step {
   ArrivalTime,
@@ -20,6 +20,7 @@ type CalculatorStates = {
   arrival: Place | null;
   arrivalTime: Temporal.PlainDateTime | null;
   transportation: Transportation | null;
+  routes: Route[] | null;
 };
 
 type CalculatorActions = {
@@ -30,6 +31,7 @@ type CalculatorActions = {
   setArrival: (arrival: Place) => void;
   setArrivalTime: (arrivalTime: Temporal.PlainDateTime) => void;
   setTransportation: (transportation: Transportation) => void;
+  setRoutes: (routes: Route[]) => void;
 
   clear: () => void;
 };
@@ -43,6 +45,7 @@ export const useCalculatorStore = create<CalculatorStore>()((set) => ({
   departureTime: null,
   arrivalTime: null,
   transportation: null,
+  routes: null,
 
   nextStep: () => set(({ step }) => ({ step: step + 1 })),
 
@@ -51,6 +54,7 @@ export const useCalculatorStore = create<CalculatorStore>()((set) => ({
   setArrival: (arrival) => set({ arrival }),
   setArrivalTime: (arrivalTime) => set({ arrivalTime }),
   setTransportation: (transportation) => set({ transportation }),
+  setRoutes: (routes) => set({ routes }),
 
   clear: () =>
     set({
@@ -60,5 +64,6 @@ export const useCalculatorStore = create<CalculatorStore>()((set) => ({
       departureTime: null,
       arrivalTime: null,
       transportation: null,
+      routes: null,
     }),
 }));

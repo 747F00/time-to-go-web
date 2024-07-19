@@ -31,10 +31,10 @@ export function RetryButton({
       <Dialog open={isOpen} onClose={() => setIsOpen(false)}>
         <DialogTitle>다시 계산해볼까요?</DialogTitle>
         <DialogActions>
-          <Button plain href="/">
+          <Button plain onClick={() => setIsOpen(false)}>
             아니요
           </Button>
-          <Button color="purple" href="/calculator" onClick={() => reset()}>
+          <Button color="purple" onClick={() => reset()}>
             네
           </Button>
         </DialogActions>

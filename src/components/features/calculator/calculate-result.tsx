@@ -9,15 +9,27 @@ export function CalculateResult() {
     useCalculatorStore();
   return (
     <>
-      <Heading className="animate-fade-in" />
+      <Heading
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 0}ms` }}
+      />
       <Logo className="fixed inset-y-1/2 m-20 animate-fade-out" />
-      <Text className="animate-fade-in-[500ms]">
+      <Text
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 1}ms` }}
+      >
         <Strong>{departure?.name}</Strong>에서 출발해
       </Text>
-      <Text className="animate-fade-in-[1000ms]">
+      <Text
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 2}ms` }}
+      >
         <Strong>{arrival?.name}</Strong>에
       </Text>
-      <Text className="animate-fade-in-[1500ms]">
+      <Text
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 3}ms` }}
+      >
         <Strong>
           {transportation === Transportation.Pubtrans
             ? "대중교통"
@@ -31,15 +43,23 @@ export function CalculateResult() {
         </Strong>
         을 타고
       </Text>
-      <Text className="animate-fade-in-[2000ms]">
+      <Text
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 4}ms` }}
+      >
         <Strong>{arrivalTime?.toLocaleString()}</Strong>
         까지 도착하기 위해서는
       </Text>
-      <Text className="animate-fade-in-[5000ms]">
+      <Text
+        className="animate-fade-in"
+        style={{ animationDelay: `${ANIMATION_DELAY * 5}ms` }}
+      >
         <Strong>{departureTime?.toLocaleString()}</Strong>에 출발해야 해요!
       </Text>
-      <Logo className="m-10 animate-fade-in-[6000ms]" />
-      <div className="fixed inset-x-0 bottom-8 flex flex-col gap-3 px-6 animate-fade-in-[6000ms]">
+      <div
+        className="fixed inset-x-0 bottom-8 flex animate-fade-in flex-col gap-3 px-6"
+        style={{ animationDelay: `${ANIMATION_DELAY * 6}ms` }}
+      >
         <RetryButton>알겠어요</RetryButton>
         {transportation === Transportation.Pubtrans && (
           <Button plain href="/directions">
@@ -50,3 +70,5 @@ export function CalculateResult() {
     </>
   );
 }
+
+const ANIMATION_DELAY = 500;
