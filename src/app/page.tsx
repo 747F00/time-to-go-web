@@ -1,11 +1,8 @@
-import { Cog6ToothIcon } from "@heroicons/react/24/solid";
-
 import { Button, Heading, Logo } from "@/components/base";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="flex flex-col gap-8">
-      <Cog6ToothIcon className="invisible size-8 self-end text-zinc-500" />
       <Heading className="font-bold leading-relaxed text-zinc-900">
         언제 출발해야 할지
         <br />

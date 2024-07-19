@@ -2,14 +2,13 @@
 
 import * as Headless from "@headlessui/react";
 import { clsx } from "clsx";
-import { Fragment } from "react";
-
-import type React from "react";
+import React, { Fragment } from "react";
 
 export function Listbox<T>({
   className,
   placeholder,
   autoFocus,
+  onBlur,
   "aria-label": ariaLabel,
   children: options,
   ...props
@@ -19,11 +18,13 @@ export function Listbox<T>({
   autoFocus?: boolean;
   "aria-label"?: string;
   children?: React.ReactNode;
-} & Omit<Headless.ListboxProps<typeof Fragment, T>, "multiple">) {
+} & Omit<Headless.ListboxProps<typeof Fragment, T>, "multiple"> &
+  Pick<Headless.ListboxButtonProps, "onBlur">) {
   return (
     <Headless.Listbox {...props} multiple={false}>
       <Headless.ListboxButton
         autoFocus={autoFocus}
+        onBlur={onBlur}
         data-slot="control"
         aria-label={ariaLabel}
         className={clsx([

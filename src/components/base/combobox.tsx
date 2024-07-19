@@ -13,7 +13,7 @@ export function Combobox<T>({
   children?: React.ReactNode;
 } & Omit<Headless.ComboboxProps<T, false>, "multiple">) {
   return (
-    <Headless.Combobox {...props} multiple={false}>
+    <Headless.Combobox {...props} data-slot="control" multiple={false}>
       <div className="group" data-invalid={invalid || undefined}>
         {children}
       </div>

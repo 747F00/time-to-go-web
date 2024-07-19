@@ -1,0 +1,64 @@
+import { Temporal } from "@js-temporal/polyfill";
+import { create } from "zustand";
+
+import { Place, Transportation } from "@/gql/graphql";
+
+export enum Step {
+  ArrivalTime,
+  Arrival,
+  Departure,
+  Transportation,
+  Calculating,
+  Result,
+}
+
+type CalculatorStates = {
+  step: Step;
+
+  departure: Place | null;
+  departureTime: Temporal.PlainDateTime | null;
+  arrival: Place | null;
+  arrivalTime: Temporal.PlainDateTime | null;
+  transportation: Transportation | null;
+};
+
+type CalculatorActions = {
+  nextStep: () => void;
+
+  setDeparture: (departure: Place) => void;
+  setDepartureTime: (departureTime: Temporal.PlainDateTime) => void;
+  setArrival: (arrival: Place) => void;
+  setArrivalTime: (arrivalTime: Temporal.PlainDateTime) => void;
+  setTransportation: (transportation: Transportation) => void;
+
+  clear: () => void;
+};
+
+type CalculatorStore = CalculatorStates & CalculatorActions;
+
+export const useCalculatorStore = create<CalculatorStore>()((set) => ({
+  step: Step.ArrivalTime,
+  departure: null,
+  arrival: null,
+  departureTime: null,
+  arrivalTime: null,
+  transportation: null,
+
+  nextStep: () => set(({ step }) => ({ step: step + 1 })),
+
+  setDeparture: (departure) => set({ departure }),
+  setDepartureTime: (departureTime) => set({ departureTime }),
+  setArrival: (arrival) => set({ arrival }),
+  setArrivalTime: (arrivalTime) => set({ arrivalTime }),
+  setTransportation: (transportation) => set({ transportation }),
+
+  clear: () =>
+    set({
+      step: Step.ArrivalTime,
+      departure: null,
+      arrival: null,
+      departureTime: null,
+      arrivalTime: null,
+      transportation: null,
+    }),
+}));
