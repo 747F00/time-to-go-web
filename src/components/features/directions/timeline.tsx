@@ -41,7 +41,7 @@ export function TripTimelineItem({
         )}
       >
         {route.type === "WALKING" && <FaPersonWalking />}
-        {route.type === "BUS" && (
+        {(route.type === "BUS" || route.type === "EXPRESSBUS") && (
           <FaBus color={route.vehicles?.[0]?.color ?? undefined} />
         )}
         {(route.type === "SUBWAY" || route.type === "TRAIN") && (
@@ -71,7 +71,7 @@ export function TripTimelineItem({
       </div>
       <div className="flex w-full flex-col justify-center gap-2 pl-2">
         {route.type === "WALKING" && <Text>도보 이동</Text>}
-        {route.type === "BUS" && (
+        {(route.type === "BUS" || route.type === "EXPRESSBUS") && (
           <>
             <Subheading>{route.vehicles?.[0]?.departure} 승차</Subheading>
             <div className="flex gap-2">
@@ -100,7 +100,9 @@ export function TripTimelineItem({
               >
                 {route.vehicles?.[0]?.name}
               </Strong>
-              <Subheading>{route.vehicles?.[0]?.departure} 승차</Subheading>
+              <Subheading className="text-nowrap">
+                {route.vehicles?.[0]?.departure} 승차
+              </Subheading>
             </div>
             <Divider />
             <Subheading>{route.vehicles?.[0]?.arrival} 하차</Subheading>
