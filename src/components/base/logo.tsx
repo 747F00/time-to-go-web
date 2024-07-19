@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 
 import { Logo as LogoSVG } from "@/assets";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={clsx(
