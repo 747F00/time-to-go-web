@@ -227,7 +227,7 @@ export default function RootLayout({
           "h-dvh bg-white px-6 py-20 dark:bg-slate-900"
         )}
       >
-        {children}
+        <main className="flex flex-col gap-8">{children}</main>
         <ToastContainer />
       </body>
     </html>

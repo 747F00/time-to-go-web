@@ -1,6 +1,6 @@
-import { Button, Heading, Logo } from "@/components";
+import { Button, Heading, Logo } from "@/components/base";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="flex h-full flex-col justify-between">
       <Heading className="font-bold leading-relaxed text-zinc-900">
