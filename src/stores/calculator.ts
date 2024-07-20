@@ -24,6 +24,7 @@ type CalculatorStates = {
 };
 
 type CalculatorActions = {
+  prevStep: () => void;
   nextStep: () => void;
 
   setDeparture: (departure: Place) => void;
@@ -47,6 +48,7 @@ export const useCalculatorStore = create<CalculatorStore>()((set) => ({
   transportation: null,
   routes: null,
 
+  prevStep: () => set(({ step }) => ({ step: step - 1 })),
   nextStep: () => set(({ step }) => ({ step: step + 1 })),
 
   setDeparture: (departure) => set({ departure }),

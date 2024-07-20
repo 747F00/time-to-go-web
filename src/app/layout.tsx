@@ -224,7 +224,7 @@ export default function RootLayout({
       <body
         className={clsx(
           pretendard.className,
-          "h-dvh bg-white px-6 py-20 dark:bg-slate-900"
+          "min-h-dvh bg-white px-6 py-20 dark:bg-slate-900"
         )}
       >
         <main className="flex flex-col gap-8">{children}</main>

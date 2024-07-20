@@ -32,7 +32,7 @@ export function TripSummary({
                 backgroundColor: r.vehicles?.[0]?.color ?? "transparent",
               }}
             >
-              {r.type === "BUS" && <FaBus />}
+              {(r.type === "BUS" || r.type === "EXPRESSBUS") && <FaBus />}
               {(r.type === "SUBWAY" || r.type === "TRAIN") && <FaTrainSubway />}
             </div>
             <div

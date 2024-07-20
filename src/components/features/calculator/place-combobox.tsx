@@ -53,7 +53,7 @@ export function PlaceCombobox({
       <ComboboxOptions>
         {places?.map((p) => (
           <ComboboxOption key={p?.address} value={p}>
-            <FaLocationPin />
+            <FaLocationPin className="mr-1" />
             <ComboboxLabel>{p?.name}</ComboboxLabel>
             <ComboboxDescription>{p?.address}</ComboboxDescription>
           </ComboboxOption>

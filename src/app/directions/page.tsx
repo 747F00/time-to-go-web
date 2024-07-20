@@ -17,7 +17,7 @@ export default function DirectionsDetailsPage() {
   }
 
   return (
-    <main className="flex flex-col gap-8">
+    <div className="flex flex-col justify-between gap-8">
       <Heading className="animate-fade-in">생각해본 경로에요</Heading>
       <TripSummary
         className="animate-fade-in"
@@ -41,8 +41,11 @@ export default function DirectionsDetailsPage() {
           />
         ))}
       </TripTimeline>
-      <div
-        className="fixed inset-x-0 bottom-8 flex animate-fade-in flex-col px-6"
+      <div className="flex-1" />
+      <Button
+        className="animate-fade-in"
+        plain
+        href="/calculator"
         style={{
           animationDelay: `${
             ANIMATION_DELAY * 3 +
@@ -51,11 +54,9 @@ export default function DirectionsDetailsPage() {
           }ms`,
         }}
       >
-        <Button plain href="/calculator">
-          닫기
-        </Button>
-      </div>
-    </main>
+        닫기
+      </Button>
+    </div>
   );
 }
 

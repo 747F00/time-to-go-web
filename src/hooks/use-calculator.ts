@@ -11,6 +11,7 @@ export function useCalculator() {
     data: result,
     isMutating: isCalculating,
     trigger: getDepartureTime,
+    error,
   } = useDepartureTimeMutation();
 
   const step = useCalculatorStore((state) => state.step);
@@ -41,5 +42,5 @@ export function useCalculator() {
     }
   }, [isCalculating, nextStep, result, step]);
 
-  return { result, step, isCalculating, calculate };
+  return { result, step, isCalculating, calculate, error };
 }
