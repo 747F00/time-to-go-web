@@ -12,7 +12,7 @@ import {
   ComboboxOption,
   ComboboxOptions,
 } from "@/components/base";
-import { Place } from "@/gql/graphql";
+import { Place } from "@/types";
 import { usePlacesMutation, usePosition } from "@/hooks";
 
 const SEOUL_COORDINATE = { latitude: "37.5519", longitude: "126.9918" };
@@ -22,7 +22,7 @@ export function PlaceCombobox({
   ...props
 }: {
   invalid?: boolean;
-} & Parameters<typeof Combobox>[0]) {
+} & Omit<Parameters<typeof Combobox<Place>>[0], "children" | "invalid">) {
   const coords = usePosition();
 
   const { data: places, trigger: search } = usePlacesMutation();
@@ -43,19 +43,19 @@ export function PlaceCombobox({
   );
 
   return (
-    <Combobox invalid={invalid} {...props}>
-      <ComboboxInput
-        displayValue={(item: Place | null) => item?.name ?? ""}
+    <Combobox<Place> invalid={invalid} {...props}>
+      <ComboboxInput<Place>
+        displayValue={(item) => item?.name ?? ""}
         onChange={(e) =>
           debouncedSearch(e.target.value, coords?.latitude, coords?.longitude)
         }
       />
       <ComboboxOptions>
         {places?.map((p) => (
-          <ComboboxOption key={p?.address} value={p}>
+          <ComboboxOption key={p.address} value={p}>
             <FaLocationPin className="mr-1" />
-            <ComboboxLabel>{p?.name}</ComboboxLabel>
-            <ComboboxDescription>{p?.address}</ComboboxDescription>
+            <ComboboxLabel>{p.name}</ComboboxLabel>
+            <ComboboxDescription>{p.address}</ComboboxDescription>
           </ComboboxOption>
         ))}
       </ComboboxOptions>

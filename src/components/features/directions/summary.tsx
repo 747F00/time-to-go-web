@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { isNotNil } from "es-toolkit";
 import { FaBus, FaTrainSubway } from "react-icons/fa6";
 
-import { Route } from "@/gql/graphql";
+import { Route } from "@/types";
 
 export function TripSummary({
   routes,
