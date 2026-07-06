@@ -4,7 +4,14 @@ import React from "react";
 import { FaBus, FaPersonWalking, FaTrainSubway } from "react-icons/fa6";
 
 import { Divider, Strong, Subheading, Text } from "@/components/base";
-import { Route } from "@/types";
+import { Route, RouteType } from "@/types";
+import { formatDurationMinutes } from "@/utilities";
+
+const TRANSIT_ROUTE_TYPES: RouteType[] = ["BUS", "SUBWAY", "EXPRESSBUS", "TRAIN"];
+
+function isTransitRoute(type: RouteType): boolean {
+  return TRANSIT_ROUTE_TYPES.includes(type);
+}
 
 export function TripTimeline({
   className,
@@ -33,6 +40,7 @@ export function TripTimelineItem({
   className,
   ...props
 }: { route: Route } & React.HTMLAttributes<HTMLDivElement>) {
+  const transit = isTransitRoute(route.type);
   return (
     <div className={clsx("flex gap-1", className)} {...props}>
       <div
@@ -47,10 +55,10 @@ export function TripTimelineItem({
         {(route.type === "SUBWAY" || route.type === "TRAIN") && (
           <FaTrainSubway color={route.vehicles?.[0]?.color ?? undefined} />
         )}
-        <Text>{route.duration}분</Text>
+        <Text>{formatDurationMinutes(route.duration)}</Text>
       </div>
       <div className="relative w-px py-3.5">
-        {route.type !== "WALKING" && (
+        {transit && (
           <>
             <div
               className="absolute z-10 size-[11px] -translate-x-[5px] -translate-y-[5px] rounded-full border-2 bg-white"
@@ -71,6 +79,7 @@ export function TripTimelineItem({
       </div>
       <div className="flex w-full flex-col justify-center gap-2 pl-2">
         {route.type === "WALKING" && <Text>도보 이동</Text>}
+        {route.type === "ETC" && <Text>기타 교통</Text>}
         {(route.type === "BUS" || route.type === "EXPRESSBUS") && (
           <>
             <Subheading>{route.vehicles?.[0]?.departure} 승차</Subheading>

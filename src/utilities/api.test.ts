@@ -167,6 +167,38 @@ describe("buildDepartureTimeUrl", () => {
     });
     assert.ok(url.includes("/departure-time?"));
   });
+
+  it("omits longitude and latitude when a place does not have them", () => {
+    const placeWithoutCoordinates = {
+      id: "1",
+      name: "여의도",
+      address: "서울 영등포구",
+    };
+    const url = buildDepartureTimeUrl({
+      departure: placeWithoutCoordinates,
+      arrival,
+      arrivalTime: "2026-06-23T09:00:00",
+      transportation: Transportation.Pubtrans,
+    });
+
+    assert.ok(!url.includes("departure_longitude="));
+    assert.ok(!url.includes("departure_latitude="));
+    assert.ok(url.includes("arrival_longitude=126.972559"));
+    assert.ok(url.includes("arrival_latitude=37.555134"));
+  });
+
+  it("uses a local ISO-8601 arrival_time without a trailing Z", () => {
+    const url = buildDepartureTimeUrl({
+      departure,
+      arrival,
+      arrivalTime: "2026-06-23T09:00:00",
+      transportation: Transportation.Pubtrans,
+    });
+
+    assert.ok(url.includes("arrival_time=2026-06-23T09%3A00%3A00"));
+    assert.ok(!url.endsWith("Z"));
+    assert.ok(!url.includes("arrival_time=2026-06-23T09%3A00%3A00Z"));
+  });
 });
 
 describe("getDepartureTime", () => {

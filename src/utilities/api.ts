@@ -33,8 +33,10 @@ function appendPlaceParams(
   params.set(`${prefix}_id`, place.id);
   params.set(`${prefix}_name`, place.name);
   params.set(`${prefix}_address`, place.address);
-  params.set(`${prefix}_longitude`, place.longitude.toString());
-  params.set(`${prefix}_latitude`, place.latitude.toString());
+  if (place.longitude !== undefined && place.latitude !== undefined) {
+    params.set(`${prefix}_longitude`, place.longitude.toString());
+    params.set(`${prefix}_latitude`, place.latitude.toString());
+  }
 }
 
 export function buildSearchPlacesUrl(input: SearchPlacesInput): string {
