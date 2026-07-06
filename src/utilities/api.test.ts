@@ -11,6 +11,16 @@ function mockResponse(body: unknown, status = 200, ok = true): Response {
   } as Response;
 }
 
+function mockNonJsonResponse(status: number): Response {
+  return {
+    ok: false,
+    status,
+    json: async () => {
+      throw new Error("not json");
+    },
+  } as unknown as Response;
+}
+
 const fetchMock = mock.fn<typeof fetch>(async () => ({} as Response));
 globalThis.fetch = fetchMock;
 
@@ -105,6 +115,19 @@ describe("searchPlaces", () => {
         err instanceof ApiError &&
         err.message === "server error" &&
         err.status === 500
+    );
+  });
+
+  it("explains non-JSON 403 responses as CORS configuration errors", async () => {
+    fetchMock.mock.mockImplementationOnce(async () => mockNonJsonResponse(403));
+
+    await assert.rejects(
+      async () => searchPlaces({ placeName: "\uac15\ub0a8\uc5ed" }),
+      (err: Error) =>
+        err instanceof ApiError &&
+        err.message ===
+          "프론트엔드 주소가 백엔드 CORS 허용 목록에 없어요. spring.cors.allowed-origins 설정을 확인해 주세요." &&
+        err.status === 403
     );
   });
 });
