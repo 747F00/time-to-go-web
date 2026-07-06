@@ -1,9 +1,26 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { beforeEach, describe, it, mock } from "node:test";
 
 process.env.NEXT_PUBLIC_API_ENDPOINT = "http://localhost:8080";
 
-const { buildDepartureTimeUrl, buildSearchPlacesUrl } = await import("./api.ts");
+function mockResponse(body: unknown, status = 200, ok = true): Response {
+  return {
+    ok,
+    status,
+    json: async () => body,
+  } as Response;
+}
+
+const fetchMock = mock.fn<typeof fetch>(async () => ({} as Response));
+globalThis.fetch = fetchMock;
+
+const {
+  ApiError,
+  buildDepartureTimeUrl,
+  buildSearchPlacesUrl,
+  getDepartureTime,
+  searchPlaces,
+} = await import("./api.ts");
 const { Transportation } = await import("../types/api.ts");
 
 describe("buildSearchPlacesUrl", () => {
@@ -12,7 +29,7 @@ describe("buildSearchPlacesUrl", () => {
     assert.ok(url.includes("placeName=%EA%B0%95%EB%82%A8%EC%97%AD"));
   });
 
-  it("includes optional long and lat parameters", () => {
+  it("includes optional long and lat parameters as numbers", () => {
     const url = buildSearchPlacesUrl({
       placeName: "\uac15\ub0a8\uc5ed",
       long: 127.02,
@@ -31,6 +48,64 @@ describe("buildSearchPlacesUrl", () => {
   it("targets the /places endpoint", () => {
     const url = buildSearchPlacesUrl({ placeName: "\uac15\ub0a8\uc5ed" });
     assert.ok(url.endsWith("/places?placeName=%EA%B0%95%EB%82%A8%EC%97%AD"));
+  });
+});
+
+describe("searchPlaces", () => {
+  beforeEach(() => fetchMock.mock.resetCalls());
+
+  it("calls GET /places and returns parsed places", async () => {
+    const places = [
+      {
+        id: "8133275",
+        name: "\uac15\ub0a8\uc5ed",
+        address: "\uc11c\uc6b8 \uac15\ub0a8\uad6c \uac15\ub0a8\ub300\ub85c 396",
+        longitude: 127.027619,
+        latitude: 37.497952,
+      },
+    ];
+
+    fetchMock.mock.mockImplementationOnce(async () =>
+      mockResponse(places)
+    );
+
+    const result = await searchPlaces({ placeName: "\uac15\ub0a8\uc5ed" });
+
+    assert.equal(fetchMock.mock.callCount(), 1);
+    const requestUrl = new URL(
+      String(fetchMock.mock.calls[0].arguments[0])
+    );
+    assert.ok(requestUrl.toString().startsWith("http://localhost:8080/places?"));
+    assert.ok(requestUrl.searchParams.has("placeName"));
+    assert.deepEqual(result, places);
+  });
+
+  it("includes numeric coordinates in the request when provided", async () => {
+    fetchMock.mock.mockImplementationOnce(async () => mockResponse([]));
+
+    await searchPlaces({
+      placeName: "\uac15\ub0a8\uc5ed",
+      long: 127.02,
+      lat: 37.49,
+    });
+
+    const requestUrl = new URL(String(fetchMock.mock.calls[0].arguments[0]));
+    assert.ok(requestUrl.searchParams.get("long") === "127.02");
+    assert.ok(requestUrl.searchParams.get("lat") === "37.49");
+  });
+
+  it("throws ApiError when the response is not ok", async () => {
+    fetchMock.mock.mockImplementationOnce(async () =>
+      mockResponse({ message: "server error" }, 500, false)
+    );
+
+    await assert.rejects(
+      async () => searchPlaces({ placeName: "\uac15\ub0a8\uc5ed" }),
+      (err: Error) =>
+        err instanceof ApiError &&
+        err.message === "server error" &&
+        err.status === 500
+    );
   });
 });
 
@@ -91,5 +166,65 @@ describe("buildDepartureTimeUrl", () => {
       transportation: Transportation.Pubtrans,
     });
     assert.ok(url.includes("/departure-time?"));
+  });
+});
+
+describe("getDepartureTime", () => {
+  beforeEach(() => fetchMock.mock.resetCalls());
+
+  const departure = {
+    id: "8133275",
+    name: "\uac15\ub0a8\uc5ed",
+    address: "\uc11c\uc6b8 \uac15\ub0a8\uad6c \uac15\ub0a8\ub300\ub85c 396",
+    longitude: 127.027619,
+    latitude: 37.497952,
+  };
+
+  const arrival = {
+    id: "8159113",
+    name: "\uc11c\uc6b8\uc5ed",
+    address: "\uc11c\uc6b8 \uc911\uad6c \ud55c\uac15\ub300\ub85c 405",
+    longitude: 126.972559,
+    latitude: 37.555134,
+  };
+
+  it("calls GET /departure-time with full places and returns a path", async () => {
+    const path = {
+      departureTime: "2026-06-23T08:30:00",
+      duration: 30,
+      routes: [
+        {
+          type: "SUBWAY",
+          duration: 30,
+          vehicles: [
+            {
+              name: "2\ud638\uc120",
+              color: "#009D3E",
+              darkColor: "#00A650",
+              departure: "\uac15\ub0a8",
+              arrival: "\uc2dc\uccad",
+            },
+          ],
+        },
+      ],
+    };
+
+    fetchMock.mock.mockImplementationOnce(async () => mockResponse(path));
+
+    const result = await getDepartureTime({
+      departure,
+      arrival,
+      arrivalTime: "2026-06-23T09:00:00",
+      transportation: Transportation.Pubtrans,
+    });
+
+    assert.equal(fetchMock.mock.callCount(), 1);
+    const requestUrl = new URL(String(fetchMock.mock.calls[0].arguments[0]));
+    assert.ok(
+      requestUrl.toString().startsWith("http://localhost:8080/departure-time?")
+    );
+    assert.ok(requestUrl.searchParams.get("departure_id") === "8133275");
+    assert.ok(requestUrl.searchParams.get("arrival_id") === "8159113");
+    assert.deepEqual(result, path);
   });
 });

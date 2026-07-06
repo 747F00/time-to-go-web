@@ -12,7 +12,7 @@ export function usePosition() {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
         }),
-      () => setCoords({ latitude: 35.9078, longitude: 127.7669 }) // Default to Seoul
+      () => setCoords(undefined)
     );
   }, []);
 

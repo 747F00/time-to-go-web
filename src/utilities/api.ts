@@ -4,8 +4,8 @@ import { Transportation } from "../types/api.ts";
 
 export type SearchPlacesInput = {
   placeName: string;
-  long?: string | number;
-  lat?: string | number;
+  long?: number;
+  lat?: number;
 };
 
 export type GetDepartureTimeInput = {

@@ -4,18 +4,18 @@ import { Place } from "@/types";
 import { searchPlaces } from "@/utilities";
 
 type TriggerArgs = {
-  latitude: string | number;
-  longitude: string | number;
-  placename: string;
+  placeName: string;
+  latitude?: number;
+  longitude?: number;
 };
 
 export function usePlacesMutation() {
   return useSWRMutation(
     ["places"] as const,
     async (_, { arg }: { arg: TriggerArgs }) => {
-      const { latitude, longitude, placename } = arg;
+      const { placeName, latitude, longitude } = arg;
       return searchPlaces({
-        placeName: placename,
+        placeName,
         long: longitude,
         lat: latitude,
       });
