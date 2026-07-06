@@ -12,8 +12,8 @@ export type Place = {
   id: string;
   name: string;
   address: string;
-  longitude: number;
-  latitude: number;
+  longitude?: number;
+  latitude?: number;
 };
 
 export type Vehicle = {

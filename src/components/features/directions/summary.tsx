@@ -3,6 +3,7 @@ import { isNotNil } from "es-toolkit";
 import { FaBus, FaTrainSubway } from "react-icons/fa6";
 
 import { Route } from "@/types";
+import { formatDurationMinutes } from "@/utilities";
 
 export function TripSummary({
   routes,
@@ -41,7 +42,7 @@ export function TripSummary({
                 backgroundColor: r.vehicles?.[0]?.color ?? "transparent",
               }}
             >
-              {r.duration}분
+              {formatDurationMinutes(r.duration!)}
             </div>
           </div>
         )

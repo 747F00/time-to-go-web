@@ -35,7 +35,11 @@ export function Calculator({
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<Inputs>();
+  } = useForm<Inputs>({
+    defaultValues: {
+      transportation: Transportation.Pubtrans,
+    },
+  });
 
   const calculator = useCalculatorStore();
 
