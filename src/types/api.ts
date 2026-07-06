@@ -28,9 +28,7 @@ export type RouteType =
   | "SUBWAY"
   | "BUS"
   | "WALKING"
-  | "ETC"
-  | "EXPRESSBUS"
-  | "TRAIN";
+  | "ETC";
 
 export type Route = {
   type: RouteType;

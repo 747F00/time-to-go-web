@@ -7,7 +7,7 @@ import { Divider, Strong, Subheading, Text } from "@/components/base";
 import { Route, RouteType } from "@/types";
 import { formatDurationMinutes } from "@/utilities";
 
-const TRANSIT_ROUTE_TYPES: RouteType[] = ["BUS", "SUBWAY", "EXPRESSBUS", "TRAIN"];
+const TRANSIT_ROUTE_TYPES: RouteType[] = ["BUS", "SUBWAY"];
 
 function isTransitRoute(type: RouteType): boolean {
   return TRANSIT_ROUTE_TYPES.includes(type);
@@ -49,10 +49,10 @@ export function TripTimelineItem({
         )}
       >
         {route.type === "WALKING" && <FaPersonWalking />}
-        {(route.type === "BUS" || route.type === "EXPRESSBUS") && (
+        {route.type === "BUS" && (
           <FaBus color={route.vehicles?.[0]?.color ?? undefined} />
         )}
-        {(route.type === "SUBWAY" || route.type === "TRAIN") && (
+        {route.type === "SUBWAY" && (
           <FaTrainSubway color={route.vehicles?.[0]?.color ?? undefined} />
         )}
         <Text>{formatDurationMinutes(route.duration)}</Text>
@@ -80,7 +80,7 @@ export function TripTimelineItem({
       <div className="flex w-full flex-col justify-center gap-2 pl-2">
         {route.type === "WALKING" && <Text>도보 이동</Text>}
         {route.type === "ETC" && <Text>기타 교통</Text>}
-        {(route.type === "BUS" || route.type === "EXPRESSBUS") && (
+        {route.type === "BUS" && (
           <>
             <Subheading>{route.vehicles?.[0]?.departure} 승차</Subheading>
             <div className="flex gap-2">
@@ -101,7 +101,7 @@ export function TripTimelineItem({
             <Subheading>{route.vehicles?.[0]?.arrival} 하차</Subheading>
           </>
         )}
-        {(route.type === "SUBWAY" || route.type === "TRAIN") && (
+        {route.type === "SUBWAY" && (
           <>
             <div className="flex items-center gap-1">
               <Strong
