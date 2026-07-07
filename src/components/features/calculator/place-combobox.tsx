@@ -60,7 +60,7 @@ export function PlaceCombobox({
         )}
         {!isMutating && error && (
           <div className="px-3 py-2">
-            <ErrorMessage>검색 중 오류가 발생했어요</ErrorMessage>
+            <ErrorMessage>{error.message}</ErrorMessage>
           </div>
         )}
         {!isMutating && !error && places?.length === 0 && (
