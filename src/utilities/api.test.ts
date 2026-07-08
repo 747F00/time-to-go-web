@@ -64,7 +64,7 @@ describe("buildSearchPlacesUrl", () => {
 describe("searchPlaces", () => {
   beforeEach(() => fetchMock.mock.resetCalls());
 
-  it("calls GET /places and returns parsed places", async () => {
+  it("calls GET /places through the shared API fetch with default JSON headers", async () => {
     const places = [
       {
         id: "8133275",
@@ -85,8 +85,10 @@ describe("searchPlaces", () => {
     const requestUrl = new URL(
       String(fetchMock.mock.calls[0].arguments[0])
     );
+    const requestOptions = fetchMock.mock.calls[0].arguments[1] as RequestInit;
     assert.ok(requestUrl.toString().startsWith("http://localhost:8080/places?"));
     assert.ok(requestUrl.searchParams.has("placeName"));
+    assert.equal(new Headers(requestOptions.headers).get("Accept"), "application/json");
     assert.deepEqual(result, places);
   });
 

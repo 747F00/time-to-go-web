@@ -1,6 +1,15 @@
+import returnFetch from "return-fetch";
+
 import { env } from "../entities/env.ts";
 import type { Path, Place } from "../types/api.ts";
 import { Transportation } from "../types/api.ts";
+
+const apiFetch = returnFetch({
+  baseUrl: env.API_ENDPOINT,
+  headers: {
+    Accept: "application/json",
+  },
+});
 
 export type SearchPlacesInput = {
   placeName: string;
@@ -48,7 +57,7 @@ export function buildSearchPlacesUrl(input: SearchPlacesInput): string {
   if (input.lat !== undefined) {
     params.set("lat", input.lat.toString());
   }
-  return `${env.API_ENDPOINT}/places?${params.toString()}`;
+  return `/places?${params.toString()}`;
 }
 
 export function buildDepartureTimeUrl(input: GetDepartureTimeInput): string {
@@ -57,7 +66,7 @@ export function buildDepartureTimeUrl(input: GetDepartureTimeInput): string {
   appendPlaceParams(params, "arrival", input.arrival);
   params.set("arrival_time", input.arrivalTime);
   params.set("transportation", input.transportation);
-  return `${env.API_ENDPOINT}/departure-time?${params.toString()}`;
+  return `/departure-time?${params.toString()}`;
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -81,14 +90,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 export async function searchPlaces(input: SearchPlacesInput): Promise<Place[]> {
-  const response = await fetch(buildSearchPlacesUrl(input));
+  const response = await apiFetch(buildSearchPlacesUrl(input));
   return handleResponse<Place[]>(response);
 }
 
 export async function getDepartureTime(
   input: GetDepartureTimeInput
 ): Promise<Path> {
-  const response = await fetch(buildDepartureTimeUrl(input));
+  const response = await apiFetch(buildDepartureTimeUrl(input));
   return handleResponse<Path>(response);
 }
 
