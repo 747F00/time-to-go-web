@@ -73,9 +73,9 @@ export function Calculator({
               <TransportationListbox
                 invalid={invalid}
                 value={value}
-                onChange={(v: Transportation) => {
+                onChange={(v) => {
                   onChange(v);
-                  calculator.setTransportation(v);
+                  calculator.setTransportation(v as Transportation);
                 }}
               />
             )}

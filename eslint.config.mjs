@@ -1,22 +1,17 @@
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
+import next from "eslint-config-next";
 
-const globals = {
-  console: "readonly",
-  document: "readonly",
-  fetch: "readonly",
-  globalThis: "readonly",
-  navigator: "readonly",
-  process: "readonly",
-  React: "readonly",
-  Request: "readonly",
-  Response: "readonly",
-  URL: "readonly",
-  URLSearchParams: "readonly",
-  window: "readonly",
-};
-
-export default tseslint.config(
+const config = [
+  ...next,
+  {
+    languageOptions: {
+      parserOptions: {
+        project: true,
+      },
+    },
+    rules: {
+      "sort-imports": ["error", { ignoreDeclarationSort: true }],
+    },
+  },
   {
     ignores: [
       ".next/**",
@@ -27,18 +22,6 @@ export default tseslint.config(
       "public/workbox-*.js",
     ],
   },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
-  {
-    languageOptions: { globals },
-    rules: {
-      "@typescript-eslint/no-require-imports": "off",
-      "sort-imports": [
-        "error",
-        {
-          ignoreDeclarationSort: true,
-        },
-      ],
-    },
-  }
-);
+];
+
+export default config;

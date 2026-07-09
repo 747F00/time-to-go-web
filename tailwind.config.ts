@@ -1,3 +1,4 @@
+import forms from "@tailwindcss/forms";
 import plugin from "tailwindcss/plugin";
 
 import type { Config } from "tailwindcss";
@@ -9,7 +10,7 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   plugins: [
-    require("@tailwindcss/forms"),
+    forms,
     plugin(({ matchUtilities, theme }) => {
       matchUtilities(
         {

@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import localFont from "next/font/local";
 import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import type { Metadata } from "next";
 import type React from "react";
