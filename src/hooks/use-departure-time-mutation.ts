@@ -1,7 +1,7 @@
 import useSWRMutation from "swr/mutation";
 
+import { getDepartureTime } from "@/api";
 import { Path, Place, Transportation } from "@/types";
-import { getDepartureTime } from "@/utilities";
 
 type TriggerArgs = {
   departure: Place;
