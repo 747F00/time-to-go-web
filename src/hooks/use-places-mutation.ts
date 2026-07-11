@@ -1,6 +1,6 @@
 import useSWRMutation from "swr/mutation";
 
-import { searchPlaces } from "@/utilities";
+import { searchPlaces } from "@/api";
 
 type TriggerArgs = {
   placeName: string;
