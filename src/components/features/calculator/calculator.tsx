@@ -14,7 +14,7 @@ import {
   PlaceCombobox,
   TransportationListbox,
 } from "@/components/features/calculator";
-import { Place, Transportation } from "@/gql/graphql";
+import { Place, Transportation } from "@/types";
 import { Step, useCalculatorStore } from "@/stores";
 
 import type { SubmitHandler } from "react-hook-form";
@@ -35,7 +35,11 @@ export function Calculator({
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<Inputs>();
+  } = useForm<Inputs>({
+    defaultValues: {
+      transportation: Transportation.Pubtrans,
+    },
+  });
 
   const calculator = useCalculatorStore();
 
@@ -69,9 +73,9 @@ export function Calculator({
               <TransportationListbox
                 invalid={invalid}
                 value={value}
-                onChange={(v: Transportation) => {
+                onChange={(v) => {
                   onChange(v);
-                  calculator.setTransportation(v);
+                  calculator.setTransportation(v as Transportation);
                 }}
               />
             )}
@@ -95,9 +99,11 @@ export function Calculator({
             }) => (
               <PlaceCombobox
                 invalid={invalid}
-                onChange={(v: Place) => {
-                  onChange(v);
-                  calculator.setDeparture(v);
+                onChange={(v: Place | null) => {
+                  if (v) {
+                    onChange(v);
+                    calculator.setDeparture(v);
+                  }
                 }}
                 {...field}
               />
@@ -122,9 +128,11 @@ export function Calculator({
             }) => (
               <PlaceCombobox
                 invalid={invalid}
-                onChange={(v: Place) => {
-                  onChange(v);
-                  calculator.setArrival(v);
+                onChange={(v: Place | null) => {
+                  if (v) {
+                    onChange(v);
+                    calculator.setArrival(v);
+                  }
                 }}
                 {...field}
               />

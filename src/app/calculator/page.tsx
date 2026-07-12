@@ -15,7 +15,7 @@ export default function CalculatorPage() {
 
   useEffect(() => {
     if (error) {
-      toast.error(error.response.errors[0].message);
+      toast.error(error.message);
       prevStep();
     }
   }, [error, prevStep]);

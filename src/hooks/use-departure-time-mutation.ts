@@ -1,8 +1,7 @@
 import useSWRMutation from "swr/mutation";
 
-import { graphql } from "@/gql";
-import { Place, Transportation } from "@/gql/graphql";
-import { client } from "@/utilities";
+import { getDepartureTime } from "@/api";
+import { Path, Place, Transportation } from "@/types";
 
 type TriggerArgs = {
   departure: Place;
@@ -12,47 +11,20 @@ type TriggerArgs = {
 };
 
 export function useDepartureTimeMutation() {
-  const query = graphql(`
-    query DepartureTime(
-      $departure: PlaceInput
-      $arrival: PlaceInput
-      $arrivalTime: String
-      $transportation: Transportation
-    ) {
-      departureTime(
-        departure: $departure
-        arrival: $arrival
-        arrivalTime: $arrivalTime
-        transportation: $transportation
-      ) {
-        departureTime
-        duration
-        routes {
-          type
-          duration
-          vehicles {
-            name
-            color
-            darkColor
-            departure
-            arrival
-          }
-        }
-      }
-    }
-  `);
   return useSWRMutation(
     ["departureTime"] as const,
     async (_, { arg }: { arg: TriggerArgs }) => {
       const { departure, arrival, arrivalTime, transportation } = arg;
-      const queryResult = await client.request(query, {
+      const result = await getDepartureTime({
         departure,
         arrival,
         arrivalTime,
         transportation,
       });
-      return queryResult.departureTime;
+      return result;
     },
     { throwOnError: false }
   );
 }
+
+export type { Path };
