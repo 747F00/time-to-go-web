@@ -15,7 +15,7 @@ export function TransportationListbox({
       <ListboxOption value={Transportation.Walk} disabled>
         <ListboxLabel>도보</ListboxLabel>
       </ListboxOption>
-      <ListboxOption value={Transportation.Bike}>
+      <ListboxOption value={Transportation.Bike} disabled>
         <ListboxLabel>자전거</ListboxLabel>
       </ListboxOption>
     </Listbox>

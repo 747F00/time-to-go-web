@@ -1,5 +1,5 @@
 import { env } from "@/entities";
-import { DepartureTimeResult, Place } from "@/types/api";
+import { DepartureTimeResult, Place, Transportation } from "@/types/api";
 
 export class ApiError extends Error {
   constructor(
@@ -57,7 +57,7 @@ export function getDepartureTime(params: {
   arrival_name: string;
   arrival_address: string;
   arrival_time: string;
-  transportation: string;
+  transportation: Transportation;
 }) {
   return request<DepartureTimeResult>("/departure-time", params);
 }
