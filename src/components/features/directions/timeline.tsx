@@ -4,7 +4,7 @@ import React from "react";
 import { FaBus, FaPersonWalking, FaTrainSubway } from "react-icons/fa6";
 
 import { Divider, Strong, Subheading, Text } from "@/components/base";
-import { Route } from "@/gql/graphql";
+import { Route } from "@/types/api";
 
 export function TripTimeline({
   className,

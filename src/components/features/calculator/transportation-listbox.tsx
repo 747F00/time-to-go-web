@@ -1,9 +1,9 @@
 import { Listbox, ListboxLabel, ListboxOption } from "@/components/base";
-import { Transportation } from "@/gql/graphql";
+import { Transportation } from "@/types/api";
 
 export function TransportationListbox({
   ...props
-}: Parameters<typeof Listbox>[0]) {
+}: Parameters<typeof Listbox<Transportation>>[0]) {
   return (
     <Listbox {...props}>
       <ListboxOption value={Transportation.Pubtrans}>

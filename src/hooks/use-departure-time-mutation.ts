@@ -1,8 +1,8 @@
 import useSWRMutation from "swr/mutation";
 
-import { graphql } from "@/gql";
-import { Place, Transportation } from "@/gql/graphql";
-import { client } from "@/utilities";
+import { getDepartureTime } from "@/utilities";
+
+import type { Place, Transportation } from "@/types/api";
 
 type TriggerArgs = {
   departure: Place;
@@ -12,47 +12,25 @@ type TriggerArgs = {
 };
 
 export function useDepartureTimeMutation() {
-  const query = graphql(`
-    query DepartureTime(
-      $departure: PlaceInput
-      $arrival: PlaceInput
-      $arrivalTime: String
-      $transportation: Transportation
-    ) {
-      departureTime(
-        departure: $departure
-        arrival: $arrival
-        arrivalTime: $arrivalTime
-        transportation: $transportation
-      ) {
-        departureTime
-        duration
-        routes {
-          type
-          duration
-          vehicles {
-            name
-            color
-            darkColor
-            departure
-            arrival
-          }
-        }
-      }
-    }
-  `);
   return useSWRMutation(
     ["departureTime"] as const,
     async (_, { arg }: { arg: TriggerArgs }) => {
       const { departure, arrival, arrivalTime, transportation } = arg;
-      const queryResult = await client.request(query, {
-        departure,
-        arrival,
-        arrivalTime,
+      return getDepartureTime({
+        departure_longitude: departure.longitude.toString(),
+        departure_latitude: departure.latitude.toString(),
+        departure_id: departure.id,
+        departure_name: departure.name,
+        departure_address: departure.address,
+        arrival_longitude: arrival.longitude.toString(),
+        arrival_latitude: arrival.latitude.toString(),
+        arrival_id: arrival.id,
+        arrival_name: arrival.name,
+        arrival_address: arrival.address,
+        arrival_time: arrivalTime,
         transportation,
       });
-      return queryResult.departureTime;
     },
-    { throwOnError: false }
+    { throwOnError: false },
   );
 }

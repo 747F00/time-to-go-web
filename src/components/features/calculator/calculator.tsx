@@ -14,7 +14,7 @@ import {
   PlaceCombobox,
   TransportationListbox,
 } from "@/components/features/calculator";
-import { Place, Transportation } from "@/gql/graphql";
+import { Place, Transportation } from "@/types/api";
 import { Step, useCalculatorStore } from "@/stores";
 
 import type { SubmitHandler } from "react-hook-form";

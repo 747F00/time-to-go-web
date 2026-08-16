@@ -12,17 +12,20 @@ import {
   ComboboxOption,
   ComboboxOptions,
 } from "@/components/base";
-import { Place } from "@/gql/graphql";
+import { Place } from "@/types/api";
 import { usePlacesMutation, usePosition } from "@/hooks";
 
 const SEOUL_COORDINATE = { latitude: "37.5519", longitude: "126.9918" };
 
 export function PlaceCombobox({
   invalid,
+  onChange,
   ...props
 }: {
   invalid?: boolean;
-} & Parameters<typeof Combobox>[0]) {
+} & Omit<Parameters<typeof Combobox<Place>>[0], "onChange"> & {
+    onChange?: (value: Place) => void;
+  }) {
   const coords = usePosition();
 
   const { data: places, trigger: search } = usePlacesMutation();
@@ -43,7 +46,13 @@ export function PlaceCombobox({
   );
 
   return (
-    <Combobox invalid={invalid} {...props}>
+    <Combobox
+      invalid={invalid}
+      // ponytail: drops Headless UI's null (cleared input) so the form keeps its
+      // last selection; wire null through if clearing a place ever needs to reset the field
+      onChange={(value) => value && onChange?.(value)}
+      {...props}
+    >
       <ComboboxInput
         displayValue={(item: Place | null) => item?.name ?? ""}
         onChange={(e) =>

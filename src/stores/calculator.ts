@@ -1,7 +1,7 @@
 import { Temporal } from "@js-temporal/polyfill";
 import { create } from "zustand";
 
-import { Place, Route, Transportation } from "@/gql/graphql";
+import { Place, Route, Transportation } from "@/types/api";
 
 export enum Step {
   ArrivalTime,

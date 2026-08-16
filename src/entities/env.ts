@@ -1,3 +1,3 @@
 export const env = {
-  GRAPHQL_ENDPOINT: process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT!,
+  API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL!,
 };
