@@ -7,18 +7,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "codegen": "export $(cat .env | xargs) && graphql-codegen --config codegen.ts"
+    "lint": "next lint"
   },
   "dependencies": {
-    "@graphql-typed-document-node/core": "^3.2.0",
     "@headlessui/react": "^2.2.10",
     "@js-temporal/polyfill": "^0.5.1",
     "clsx": "^2.1.1",
     "es-toolkit": "^1.47.0",
     "framer-motion": "^12.40.0",
-    "graphql": "^16.14.2",
-    "graphql-request": "^7.4.0",
     "next": "16.2.7",
     "next-pwa": "^5.6.0",
     "react": "^19.2.7",
@@ -31,8 +27,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@graphql-codegen/cli": "^7.1.2",
-    "@graphql-codegen/client-preset": "6.0.1",
     "@parcel/watcher": "^2.5.6",
     "@svgr/webpack": "^8.1.0",
     "@tailwindcss/forms": "^0.5.11",
