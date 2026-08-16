@@ -27,9 +27,9 @@ type CalculatorActions = {
   prevStep: () => void;
   nextStep: () => void;
 
-  setDeparture: (departure: Place) => void;
+  setDeparture: (departure: Place | null) => void;
   setDepartureTime: (departureTime: Temporal.PlainDateTime) => void;
-  setArrival: (arrival: Place) => void;
+  setArrival: (arrival: Place | null) => void;
   setArrivalTime: (arrivalTime: Temporal.PlainDateTime) => void;
   setTransportation: (transportation: Transportation) => void;
   setRoutes: (routes: Route[]) => void;

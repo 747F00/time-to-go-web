@@ -95,7 +95,7 @@ export function Calculator({
             }) => (
               <PlaceCombobox
                 invalid={invalid}
-                onChange={(v: Place) => {
+                onChange={(v: Place | null) => {
                   onChange(v);
                   calculator.setDeparture(v);
                 }}
@@ -122,7 +122,7 @@ export function Calculator({
             }) => (
               <PlaceCombobox
                 invalid={invalid}
-                onChange={(v: Place) => {
+                onChange={(v: Place | null) => {
                   onChange(v);
                   calculator.setArrival(v);
                 }}

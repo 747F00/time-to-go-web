@@ -24,7 +24,7 @@ export function PlaceCombobox({
 }: {
   invalid?: boolean;
 } & Omit<Parameters<typeof Combobox<Place>>[0], "onChange"> & {
-    onChange?: (value: Place) => void;
+    onChange?: (value: Place | null) => void;
   }) {
   const coords = usePosition();
 
@@ -48,9 +48,7 @@ export function PlaceCombobox({
   return (
     <Combobox
       invalid={invalid}
-      // ponytail: drops Headless UI's null (cleared input) so the form keeps its
-      // last selection; wire null through if clearing a place ever needs to reset the field
-      onChange={(value) => value && onChange?.(value)}
+      onChange={onChange}
       {...props}
     >
       <ComboboxInput
