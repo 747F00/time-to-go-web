@@ -1,6 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "react-toastify/ReactToastify.css";
+@config "../../tailwind.config.ts";
 
 @layer utilities {
   .text-balance {
@@ -16,5 +16,3 @@
     opacity: 1;
   }
 }
-
-@import "~react-toastify/dist/ReactToastify.min.css";
