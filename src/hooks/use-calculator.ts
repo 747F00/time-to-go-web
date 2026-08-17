@@ -3,6 +3,7 @@ import { isNotNil } from "es-toolkit";
 import { useCallback, useEffect } from "react";
 
 import { Step, useCalculatorStore } from "@/stores";
+import { Transportation } from "@/types";
 
 import { useDepartureTimeMutation } from "./use-departure-time-mutation";
 
@@ -23,7 +24,15 @@ export function useCalculator() {
 
   const calculate = useCallback(
     async (args: Parameters<typeof getDepartureTime>[0]) => {
-      const result = await getDepartureTime(args);
+      const arrivalTime = Temporal.PlainDateTime.from(
+        args.arrivalTime
+      ).toString();
+      const result = await getDepartureTime({
+        departure: args.departure,
+        arrival: args.arrival,
+        arrivalTime,
+        transportation: Transportation.Pubtrans,
+      });
       if (isNotNil(result?.departureTime)) {
         setDepartureTime(Temporal.PlainDateTime.from(result.departureTime));
       }

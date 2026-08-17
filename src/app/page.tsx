@@ -1,4 +1,4 @@
-import { Button, Heading, Logo } from "@/components/base";
+import { Button, Heading } from "@/components/base";
 
 export default function HomePage() {
   return (
@@ -8,7 +8,6 @@ export default function HomePage() {
         <br />
         같이 한번 계산해 볼까요?
       </Heading>
-      <Logo className="fixed inset-y-1/2 m-20" />
       <div className="fixed inset-x-0 bottom-8 flex flex-col px-6">
         <Button href="/calculator" color="purple">
           좋아요

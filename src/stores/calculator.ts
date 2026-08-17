@@ -1,7 +1,7 @@
 import { Temporal } from "@js-temporal/polyfill";
 import { create } from "zustand";
 
-import { Place, Route, Transportation } from "@/types/api";
+import { Place, Route, Transportation } from "@/types";
 
 export enum Step {
   ArrivalTime,
@@ -27,9 +27,9 @@ type CalculatorActions = {
   prevStep: () => void;
   nextStep: () => void;
 
-  setDeparture: (departure: Place | null) => void;
+  setDeparture: (departure: Place) => void;
   setDepartureTime: (departureTime: Temporal.PlainDateTime) => void;
-  setArrival: (arrival: Place | null) => void;
+  setArrival: (arrival: Place) => void;
   setArrivalTime: (arrivalTime: Temporal.PlainDateTime) => void;
   setTransportation: (transportation: Transportation) => void;
   setRoutes: (routes: Route[]) => void;

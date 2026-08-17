@@ -2,7 +2,8 @@ import { clsx } from "clsx";
 import { isNotNil } from "es-toolkit";
 import { FaBus, FaTrainSubway } from "react-icons/fa6";
 
-import { Route } from "@/types/api";
+import { Route } from "@/types";
+import { formatDurationMinutes } from "@/utilities";
 
 export function TripSummary({
   routes,
@@ -32,8 +33,8 @@ export function TripSummary({
                 backgroundColor: r.vehicles?.[0]?.color ?? "transparent",
               }}
             >
-              {(r.type === "BUS" || r.type === "EXPRESSBUS") && <FaBus />}
-              {(r.type === "SUBWAY" || r.type === "TRAIN") && <FaTrainSubway />}
+              {r.type === "BUS" && <FaBus />}
+              {r.type === "SUBWAY" && <FaTrainSubway />}
             </div>
             <div
               className="flex size-full items-center justify-center whitespace-nowrap p-1 pl-7 text-xs"
@@ -41,7 +42,7 @@ export function TripSummary({
                 backgroundColor: r.vehicles?.[0]?.color ?? "transparent",
               }}
             >
-              {r.duration}분
+              {formatDurationMinutes(r.duration!)}
             </div>
           </div>
         )

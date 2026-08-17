@@ -1,18 +1,9 @@
+@import "react-toastify/dist/ReactToastify.css";
 @import "tailwindcss";
-@import "react-toastify/ReactToastify.css";
 @config "../../tailwind.config.ts";
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }

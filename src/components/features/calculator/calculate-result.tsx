@@ -1,5 +1,5 @@
 import { Button, Heading, Logo, Strong, Text } from "@/components/base";
-import { Transportation } from "@/types/api";
+import { Transportation } from "@/types";
 import { useCalculatorStore } from "@/stores";
 
 import { RetryButton } from ".";
