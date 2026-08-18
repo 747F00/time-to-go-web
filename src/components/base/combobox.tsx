@@ -8,6 +8,7 @@ export function Combobox<T>({
   options,
   displayValue,
   filter,
+  onQueryChange,
   anchor = 'bottom',
   className,
   placeholder,
@@ -19,6 +20,7 @@ export function Combobox<T>({
   options: T[]
   displayValue: (value: T | null) => string | undefined
   filter?: (value: T, query: string) => boolean
+  onQueryChange?: (query: string) => void
   className?: string
   placeholder?: string
   autoFocus?: boolean
@@ -35,7 +37,13 @@ export function Combobox<T>({
         )
 
   return (
-    <Headless.Combobox {...props} multiple={false} virtual={{ options: filteredOptions }} onClose={() => setQuery('')}>
+    <Headless.Combobox
+      {...props}
+      as="div"
+      multiple={false}
+      virtual={{ options: filteredOptions }}
+      onClose={() => setQuery('')}
+    >
       <span
         data-slot="control"
         className={clsx([
@@ -59,7 +67,10 @@ export function Combobox<T>({
           data-slot="control"
           aria-label={ariaLabel}
           displayValue={(option: T) => displayValue(option) ?? ''}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            onQueryChange?.(event.target.value)
+          }}
           placeholder={placeholder}
           className={clsx([
             className,
