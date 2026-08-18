@@ -1,7 +1,6 @@
 import { clsx } from "clsx";
 import localFont from "next/font/local";
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 import type { Metadata } from "next";
 import type React from "react";
@@ -225,7 +224,7 @@ export default function RootLayout({
       <body
         className={clsx(
           pretendard.className,
-          "min-h-dvh bg-white px-6 py-20 dark:bg-slate-900"
+          "min-h-dvh bg-white px-6 py-20 dark:bg-slate-900",
         )}
       >
         <main className="flex flex-col gap-8">{children}</main>
