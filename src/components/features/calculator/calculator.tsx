@@ -38,6 +38,7 @@ export function Calculator({
   } = useForm<Inputs>({
     defaultValues: {
       transportation: Transportation.Pubtrans,
+      arrivalTime: "",
     },
   });
 

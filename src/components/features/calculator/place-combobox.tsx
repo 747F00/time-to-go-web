@@ -7,12 +7,9 @@ import { FaLocationPin } from "react-icons/fa6";
 import {
   Combobox,
   ComboboxDescription,
-  ComboboxInput,
   ComboboxLabel,
   ComboboxOption,
-  ComboboxOptions,
   ErrorMessage,
-  Loading,
 } from "@/components/base";
 import { Place } from "@/types";
 import { usePlacesMutation, usePosition } from "@/hooks";
@@ -22,7 +19,10 @@ export function PlaceCombobox({
   ...props
 }: {
   invalid?: boolean;
-} & Omit<Parameters<typeof Combobox<Place>>[0], "children" | "invalid">) {
+} & Omit<
+  Parameters<typeof Combobox<Place>>[0],
+  "children" | "invalid" | "options" | "displayValue" | "filter" | "onQueryChange"
+>) {
   const coords = usePosition();
 
   const {
@@ -47,39 +47,25 @@ export function PlaceCombobox({
   );
 
   return (
-    <Combobox<Place> invalid={invalid} {...props}>
-      <ComboboxInput<Place>
+    <>
+      <Combobox<Place>
+        invalid={invalid}
+        options={places ?? []}
         displayValue={(item) => item?.name ?? ""}
-        onChange={(e) => debouncedSearch(e.target.value)}
-      />
-      <ComboboxOptions>
-        {isMutating && (
-          <div className="flex justify-center py-4">
-            <Loading className="size-6" />
-          </div>
+        filter={() => true}
+        onQueryChange={debouncedSearch}
+        {...props}
+      >
+        {(p) => (
+          <ComboboxOption key={p.id} value={p}>
+            <FaLocationPin className="mr-1" />
+            <ComboboxLabel>{p.name}</ComboboxLabel>
+            <ComboboxDescription>{p.address}</ComboboxDescription>
+          </ComboboxOption>
         )}
-        {!isMutating && error && (
-          <div className="px-3 py-2">
-            <ErrorMessage>{error.message}</ErrorMessage>
-          </div>
-        )}
-        {!isMutating && !error && places?.length === 0 && (
-          <div className="px-3 py-2">
-            <span className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">
-              검색 결과가 없어요
-            </span>
-          </div>
-        )}
-        {!isMutating &&
-          !error &&
-          places?.map((p) => (
-            <ComboboxOption key={p.id} value={p}>
-              <FaLocationPin className="mr-1" />
-              <ComboboxLabel>{p.name}</ComboboxLabel>
-              <ComboboxDescription>{p.address}</ComboboxDescription>
-            </ComboboxOption>
-          ))}
-      </ComboboxOptions>
-    </Combobox>
+      </Combobox>
+      {/* ponytail: base Combobox has no dropdown slot for loading/empty states since the v4 refactor; add one if that UX is needed */}
+      {!isMutating && error && <ErrorMessage>{error.message}</ErrorMessage>}
+    </>
   );
 }
