@@ -1,0 +1,87 @@
+name: Web build and deploy
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.event_name == 'push' && 'production' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - name: Install dependencies
+        run: |
+          npm install --global corepack@0.37.0
+          corepack enable
+          pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+      - name: Build production image without publishing
+        uses: seheon99/build-and-deploy/build@100490e433f72f60e4c4dd0ef9d8c6345823e708 # v2.0.1
+        with:
+          image: ghcr.io/747f00/time-to-go-web
+          push: 'false'
+          build-args: |
+            NEXT_PUBLIC_API_ENDPOINT=http://localhost:8080
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.build.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check production API endpoint is configured
+        env:
+          NEXT_PUBLIC_API_ENDPOINT: ${{ secrets.NEXT_PUBLIC_API_ENDPOINT }}
+        run: ': "${NEXT_PUBLIC_API_ENDPOINT:?NEXT_PUBLIC_API_ENDPOINT is required}"'
+      - name: Publish production image
+        id: build
+        uses: seheon99/build-and-deploy/build@100490e433f72f60e4c4dd0ef9d8c6345823e708 # v2.0.1
+        with:
+          image: ghcr.io/747f00/time-to-go-web
+          push: 'true'
+          build-args: |
+            NEXT_PUBLIC_API_ENDPOINT=${{ secrets.NEXT_PUBLIC_API_ENDPOINT }}
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Deploy published image to Fedora
+        uses: seheon99/build-and-deploy/deploy@100490e433f72f60e4c4dd0ef9d8c6345823e708 # v2.0.1
+        with:
+          image: ${{ needs.publish.outputs.image }}
+          service: time-to-go-web
+          remote-path: /srv/apps/time-to-go/web
+          ssh-host: ${{ secrets.SSH_HOST }}
+          ssh-user: ${{ secrets.SSH_USER }}
+          ssh-key: ${{ secrets.SSH_PRIVATE_KEY }}
+          ssh-known-hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
+          tailscale-client-id: ${{ vars.TAILSCALE_CLIENT_ID }}
+          tailscale-audience: ${{ vars.TAILSCALE_AUDIENCE }}

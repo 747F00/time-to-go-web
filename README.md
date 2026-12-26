@@ -29,8 +29,17 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Production deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pull requests to `main` and `develop` run lint, tests, type checking, and a production Docker build with the local API endpoint from `.env.sample`. The PR job uses read-only repository access and skips GHCR login and deployment.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Pushes to `main` publish `ghcr.io/747f00/time-to-go-web` using `GITHUB_TOKEN` with `packages: write`. The deploy job passes the immutable image reference to the [v2 deploy action](https://github.com/seheon99/build-and-deploy/tree/v2.0.1), which connects to Fedora through Tailscale and waits for Docker Compose.
+
+Configure these GitHub Actions inputs before merging:
+
+- Secrets `NEXT_PUBLIC_API_ENDPOINT`, `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, and `SSH_KNOWN_HOSTS`. The API endpoint is embedded in the browser bundle. `SSH_HOST` must name the server on the tailnet, and `SSH_KNOWN_HOSTS` must pin its host key.
+- Variables `TAILSCALE_CLIENT_ID` and `TAILSCALE_AUDIENCE`. The federated identity needs the repository's `main` branch subject, `tag:ci-deploy`, and the `Auth Keys > Write` scope. The tag needs tailnet access to the Fedora SSH service.
+
+The Fedora target is the `time-to-go-web` service in `/srv/apps/time-to-go/web/compose.yaml`. Before first deployment, the service must resolve its image as `ghcr.io/747f00/time-to-go-web@${TIME_TO_GO_WEB_IMAGE_DIGEST}`, replacing the legacy `TIME_TO_GO_WEB_IMAGE` contract. The adjacent `.env` must already contain `TIME_TO_GO_WEB_IMAGE_DIGEST`. The SSH user needs write access to `.env`, Docker Compose access, and GHCR pull access. Configure a Compose healthcheck for the Web service so deployment waits for application health.
+
+After authorized rollout and public edge setup, verify HTTP 200 at the production homepage and compare the running container's image digest with the digest published by the workflow. Track that verification in #35 and keep #32 open until production is verified.
