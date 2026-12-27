@@ -29,8 +29,26 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is a static export published to GitHub Pages at <https://time-to-go.seheon.kr/>. The [Pages workflow](.github/workflows/pages.yml) builds and tests every pull request. Pushes to `main`, and manual runs on `main`, also deploy the artifact tested in that run.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+To check the export locally, set `NEXT_PUBLIC_API_ENDPOINT` as in `.env.sample`, then run:
+
+```bash
+pnpm exec playwright install chromium # first time only
+pnpm build:pages
+pnpm test:e2e
+```
+
+### Repository settings
+
+- **Settings > Pages**: the source is GitHub Actions and the custom domain is `time-to-go.seheon.kr`. Turn on **Enforce HTTPS** for the first release.
+- **Settings > Environments > `github-pages`**: only `main` can deploy.
+- **Actions secret `NEXT_PUBLIC_API_ENDPOINT`**: the API base URL for `main` builds. It is embedded in the public browser bundle, so it must not contain a credential. Pull requests use a placeholder.
+
+To retry a failed release, run the Pages workflow manually on `main`.
+
+### Known limitation
+
+The site is published without waiting for the API. Place search and departure-time calculation fail until `NEXT_PUBLIC_API_ENDPOINT` points to an API that is public over HTTPS and accepts requests from `https://time-to-go.seheon.kr`.
