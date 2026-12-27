@@ -41,6 +41,7 @@ for (const { path, heading } of pages) {
     const response = await page.goto(path, { waitUntil: "networkidle" });
 
     expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle("언제나가");
     await expect(page.getByRole("heading")).toContainText(heading);
     expect(failures).toEqual([]);
   });
