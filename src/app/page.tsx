@@ -5,36 +5,56 @@ const sectionClass = "border-t border-zinc-200 py-10 dark:border-zinc-800 sm:py-
 export default function HomePage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-6 pb-16 pt-10 text-zinc-700 dark:text-zinc-300 sm:px-10 sm:pt-16 lg:px-12">
-      <header className="max-w-3xl pb-12 sm:pb-16">
-        <p className="mb-4 text-sm font-semibold tracking-wide text-purple-700 dark:text-purple-300">
-          프로젝트 소개
-        </p>
-        <h1 className="text-4xl font-bold leading-tight tracking-tight text-zinc-950 dark:text-white sm:text-6xl sm:leading-[1.12]">
-          언제나가
-          <br />
-          도착 시간에서 출발 시간을 계산합니다
-        </h1>
-        <Text className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-300 sm:text-xl sm:leading-9">
-          가고 싶은 곳에 몇 시까지 도착해야 하는지 알면, 대중교통 경로를 바탕으로 언제 출발할지 확인할 수 있어요.
-        </Text>
-        <Button href="/calculator" color="purple" className="mt-8">
-          계산기에서 출발 시간 계산해 보기
-        </Button>
+      <header className="grid gap-10 pb-14 pt-6 sm:gap-14 sm:pb-20 sm:pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div>
+          <p className="mb-5 text-sm font-semibold tracking-wide text-purple-700 dark:text-purple-300">대중교통 출발 시간 계산</p>
+          <h1 className="max-w-3xl text-5xl font-bold leading-[1.04] tracking-tight text-zinc-950 dark:text-white sm:text-7xl">
+            언제나가,
+            <br />
+            출발을 정해요
+          </h1>
+          <Text className="mt-6 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-300 sm:text-xl sm:leading-9">
+            언제나가는 도착 시간과 두 장소로 대중교통 경로를 살펴 출발 시간을 계산합니다.
+          </Text>
+          <Button href="/calculator" color="purple" className="mt-8">
+            계산기에서 출발 시간 계산해 보기
+          </Button>
+        </div>
+        <div aria-label="오전 9시까지 강남역에 도착하는 예시" className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 sm:p-7">
+          <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
+            <p className="font-semibold text-zinc-950 dark:text-white">출발 시간 계산 예시</p>
+            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-800 dark:bg-purple-950 dark:text-purple-200">대중교통</span>
+          </div>
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-8">
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">출발</p>
+              <p className="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">홍대입구역</p>
+              <p className="mt-1 text-2xl font-bold text-purple-700 dark:text-purple-300">오전 8:10</p>
+            </div>
+            <div className="flex flex-col items-center text-zinc-400" aria-hidden="true">
+              <span className="h-6 border-l border-dashed border-zinc-400" />
+              <span className="my-1 text-xs">50분</span>
+              <span className="h-6 border-l border-dashed border-zinc-400" />
+            </div>
+            <div className="text-right">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">도착</p>
+              <p className="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">강남역</p>
+              <p className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">오전 9:00</p>
+            </div>
+          </div>
+          <p className="rounded-xl bg-white px-4 py-3 text-sm leading-6 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">도착 시간에서 경로 이동 시간을 빼 출발 시간을 계산해요.</p>
+        </div>
       </header>
 
       <section className={sectionClass} aria-labelledby="problem">
-        <h2 id="problem" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
-          약속 시간은 정했는데, 출발 시간은 막막할 때
-        </h2>
-        <Text className="mt-4 max-w-3xl text-base leading-7 text-zinc-600 dark:text-zinc-300">
-          도착할 장소와 시간을 정해도 대중교통 경로와 이동 시간을 따로 찾아 출발 시각을 계산해야 합니다. 언제나가는 도착 시간에서 경로의 이동 시간을 빼 출발 시간을 알려줍니다.
-        </Text>
+        <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">왜 만들었나요</p>
+        <h2 id="problem" className="mt-2 text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">약속 시간은 알지만, 언제 나갈지는 헷갈릴 때</h2>
+        <Text className="mt-4 max-w-3xl text-base leading-7 text-zinc-600 dark:text-zinc-300">도착할 장소와 시간을 정하고 나면 경로와 이동 시간을 찾아 출발 시각을 따로 계산하게 됩니다. 언제나가는 이 계산을 한곳에서 할 수 있도록 만들었습니다.</Text>
       </section>
 
       <section className={sectionClass} aria-labelledby="how-it-works">
-        <h2 id="how-it-works" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
-          도착 시간에서 거꾸로 계산해요
-        </h2>
+        <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">어떻게 계산하나요</p>
+        <h2 id="how-it-works" className="mt-2 text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">도착 시간에서 이동 시간을 빼요</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             ["01", "도착 시간과 두 장소를 입력합니다."],
@@ -50,9 +70,8 @@ export default function HomePage() {
       </section>
 
       <section className={sectionClass} aria-labelledby="features">
-        <h2 id="features" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
-          지금 이용할 수 있는 기능
-        </h2>
+        <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">기능</p>
+        <h2 id="features" className="mt-2 text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">필요한 순간에 바로 쓰도록</h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           <li className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
             <h3 className="font-semibold text-zinc-950 dark:text-white">장소 검색</h3>
@@ -74,9 +93,8 @@ export default function HomePage() {
       </section>
 
       <section className={sectionClass} aria-labelledby="decisions">
-        <h2 id="decisions" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
-          필요한 정보를 믿을 수 있는 경로에서
-        </h2>
+        <p className="text-sm font-semibold text-purple-700 dark:text-purple-300">만든 방식</p>
+        <h2 id="decisions" className="mt-2 text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">계산은 간결하게, 데이터는 공식 API로</h2>
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           <div>
             <dt className="font-semibold text-zinc-950 dark:text-white">한 번의 경로 조회</dt>
@@ -97,12 +115,12 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className={sectionClass} aria-labelledby="role">
-        <h2 id="role" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
-          두 사람에서 시작해, 지금은 혼자 이어갑니다
+      <section className={sectionClass} aria-labelledby="contribution">
+        <h2 id="contribution" className="text-2xl font-semibold leading-tight text-zinc-950 dark:text-white sm:text-3xl">
+          맡은 일
         </h2>
         <Text className="mt-4 max-w-3xl leading-7 text-zinc-600 dark:text-zinc-300">
-          2024년 두 명이 프로젝트를 시작했습니다. 저는 Web 클라이언트와 배포를 맡았고, 2026년부터는 API를 포함한 서비스 전체를 혼자 다시 설계하고 만들고 있습니다.
+          Web 클라이언트와 배포를 맡았습니다.
         </Text>
         <p className="mt-5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
           사용 기술: Next.js, React, TypeScript, Tailwind CSS, REST API
