@@ -1,7 +1,7 @@
 {
     "name": "언제나가",
     "short_name": "언제나가",
-    "start_url": "/",
+    "start_url": "/calculator",
     "display": "standalone",
     "icons": [
         {

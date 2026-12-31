@@ -42,6 +42,13 @@ for (const { path, heading } of pages) {
 
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("언제나가");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+    const descriptions = page.locator('meta[name="description"]');
+    await expect(descriptions).toHaveCount(1);
+    await expect(descriptions).toHaveAttribute(
+      "content",
+      "대중교통 출발 시간을 계산하고 경로를 확인할 수 있는 서비스입니다."
+    );
     await expect(page.getByRole("heading")).toContainText(heading);
     expect(failures).toEqual([]);
   });
@@ -60,6 +67,7 @@ test("the installed site resolves its icons and start address", async ({
     .locator('link[rel="manifest"]')
     .evaluate((link) => (link as HTMLLinkElement).href);
   const manifest = await (await page.request.get(manifestUrl)).json();
+  expect(manifest.start_url).toBe("/calculator");
   const startUrl = new URL(manifest.start_url, manifestUrl).href;
   const icons = manifest.icons.map(
     ({ src }: { src: string }) => new URL(src, manifestUrl).href
@@ -70,7 +78,7 @@ test("the installed site resolves its icons and start address", async ({
     await expect(await page.request.get(url), url).toBeOK();
   }
   await page.goto(startUrl);
-  await expect(page.getByRole("heading")).toContainText(pages[0].heading);
+  await expect(page.getByRole("heading")).toContainText(pages[1].heading);
 });
 
 test("internal links lead through the calculator to directions and back", async ({
